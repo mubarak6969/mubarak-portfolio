@@ -1,0 +1,13 @@
+{
+  "name": "smart-enquiry-system-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo V1: static school enquiry page that saves to Google Sheets via Apps Script. No runtime dependencies.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "python -I tests/static_checks.py",
+    "mock": "node tests/mock-server.js",
+    "mock:shipped-config": "node tests/mock-server.js --real-config --api-port 8797 --site-port 8789"
+  },
+  "engines": { "node": ">=21" }
+}

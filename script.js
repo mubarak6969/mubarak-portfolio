@@ -157,6 +157,57 @@ function renderProjects() {
 }
 
 // ==========================================
+// DEMO WEBSITES
+// Rendered from the local static data in data/demo-websites.js.
+// ==========================================
+function safeRelativeOrHttpUrl(url) {
+    if (typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-zA-Z0-9._\-\/]+$/.test(trimmed) && !trimmed.startsWith('//') && !trimmed.includes('..')) {
+        return trimmed;
+    }
+    return '';
+}
+
+function renderDemoWebsites() {
+    const grid = document.getElementById('demoWebsitesGrid');
+    if (!grid) return;
+
+    const demos = window.PORTFOLIO_DEMO_WEBSITES || [];
+    if (!demos.length) {
+        grid.innerHTML = '<p class="projects-empty">Demo websites are coming soon — check back shortly.</p>';
+        return;
+    }
+
+    grid.innerHTML = demos.map(demo => {
+        const liveUrl = safeRelativeOrHttpUrl(demo.url);
+        const coverSrc = safeRelativeOrHttpUrl(demo.cover);
+        return `
+        <article class="glass-card demo-card reveal">
+            <div class="demo-image">
+                ${coverSrc
+                    ? `<img class="demo-card-cover" src="${escapeAttr(coverSrc)}" alt="${escapeAttr(demo.name)} website screenshot" loading="lazy">`
+                    : `<i class="fas fa-globe"></i>`}
+            </div>
+            <div class="demo-card-body">
+                <div class="project-tags">
+                    <span class="project-tag">${escapeHtml(demo.category)}</span>
+                </div>
+                <h3>${escapeHtml(demo.name)}</h3>
+                <p>${escapeHtml(demo.description)}</p>
+                <div class="demo-card-actions">
+                    ${liveUrl
+                        ? `<a class="btn-secondary demo-view-btn" href="${escapeAttr(liveUrl)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> View Website</a>`
+                        : `<span class="demo-incomplete">Live URL unavailable</span>`}
+                </div>
+            </div>
+        </article>
+        `;
+    }).join('');
+}
+
+// ==========================================
 // WHATSAPP CONTACT FORM HANDLER
 // ==========================================
 let contactSubmitting = false;
@@ -250,4 +301,5 @@ function initAmbientVideos() {
 
 // Initial render
 renderProjects();
+renderDemoWebsites();
 initAmbientVideos();

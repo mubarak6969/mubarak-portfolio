@@ -155,12 +155,12 @@
 
         {
             slug: 'advance-attendance-system',
-            title: 'Advance Attendance System',
-            tagline: 'A FastAPI-based face-recognition attendance platform with a RandomForest classifier and a dual SQLite/PostgreSQL storage design for free-tier hosting.',
+            title: 'Facial Recognition Attendance System',
+            tagline: 'A FastAPI-based face-recognition attendance platform with OpenCV, MediaPipe, a RandomForest classifier, and PostgreSQL (Neon) deployment on Render.',
             category: 'Full-Stack Web Application / Applied Computer Vision',
             role: 'Solo developer — backend, ML integration, Flask-to-FastAPI migration',
-            year: 'Not specified in project materials',
-            status: 'Code and ML pipeline: production-ready and tested (63/73 tests passing, 10 skipped). Not currently deployed live.',
+            year: '2025',
+            status: 'Code and ML pipeline: production-ready and tested (63/73 tests passing, 10 skipped). API deployed on Render with cloud-hosted PostgreSQL (Neon).',
             icon: 'fa-user-check',
             cover: 'images/projects/attendance-cover.webp',
             overview: 'A web application that marks student attendance via face recognition instead of manual roll-call. Staff register students and capture reference face photos through the browser; a background job trains a RandomForest classifier on MediaPipe-detected, OpenCV-preprocessed face images; a public kiosk page then recognizes a face live and marks attendance automatically, with same-day duplicate marking blocked at the database level.',
@@ -256,7 +256,8 @@
             challenges: [
                 { problem: 'CSRF middleware silently broke login', cause: 'An early implementation checked CSRF inside BaseHTTPMiddleware, which read the request form there; the route handler’s own Form(...) parameters then read the body again and received empty strings.', solution: 'Converted CSRF verification into a Depends(verify_csrf) dependency, sharing the exact same Request instance as the route handler.', lesson: 'Middleware reading a request body can silently break a downstream handler reading it again.' },
                 { problem: 'SQLite cross-thread connection errors', cause: 'FastAPI executes sync dependencies through a thread pool; a connection opened in one thread was then used in another, which SQLite rejects by default.', solution: 'check_same_thread=False, justified as safe because each connection is opened and closed within a single request, never shared across concurrent requests.', lesson: 'Framework execution models (thread pools) can violate assumptions an underlying library makes.' },
-                { problem: 'Template-rendering parameter collision', cause: 'The render() helper originally took name as its template-name argument, colliding with pages that also pass a context variable literally called name.', solution: 'Renamed the parameter to template_name.', lesson: 'Generic parameter names in shared helpers can silently collide with legitimate data.' }
+                { problem: 'Template-rendering parameter collision', cause: 'The render() helper originally took name as its template-name argument, colliding with pages that also pass a context variable literally called name.', solution: 'Renamed the parameter to template_name.', lesson: 'Generic parameter names in shared helpers can silently collide with legitimate data.' },
+                { problem: 'Duplicate attendance entries from concurrent requests', cause: 'Simultaneous recognition requests could race past the same-day attendance check before the first insert committed.', solution: 'Identified and fixed the concurrency bug and verified the fix with a pytest test suite.', lesson: 'Same-day uniqueness must be enforced atomically and tested under concurrent request paths.' }
             ],
             testing: {
                 summary: '63 passed, 0 failed, 10 skipped (pytest) — 73 tests collected total. Covers routing, page rendering, dashboard, students, attendance marking, analytics, training-status polling, admin user management, and full authentication/security (CSRF, login lockout, role-forgery rejection, last-super-admin protection). 10 PostgreSQL integration tests are implemented but skip-guarded on an unset TEST_DATABASE_URL — implemented but not exercised in this environment.'
@@ -295,7 +296,7 @@
 
         {
             slug: 'deep-dive-knowledge-assistant',
-            title: 'Deep-Dive Knowledge Assistant',
+            title: 'Deep-Dive Knowledge Assistant — RAG-Based Question-Answering Platform',
             tagline: 'A grounded-answer API that turns videos, documents, and audio into a searchable, citable knowledge base.',
             category: 'Backend Engineering / Applied AI & Machine Learning / REST API Development',
             role: 'Solo developer — architecture, backend, ML pipeline, security, testing',

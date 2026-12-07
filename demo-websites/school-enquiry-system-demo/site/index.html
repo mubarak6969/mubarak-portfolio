@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com http://127.0.0.1:* http://localhost:*; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demonstration of a school admission enquiry page that saves enquiries to Google Sheets. Maple Grove Demo School is fictional.">
+<meta name="theme-color" content="#17382f">
+<title>Maple Grove Demo School | Enquiry System Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317382f'/%3E%3Cpath d='M4 12l12-6 12 6-12 6z' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#enquire">Skip to the enquiry form</a>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Maple Grove Demo School home">
+      <span class="crest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
+      Maple Grove
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#programs">Classes</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#enquire" class="btn btn-yellow">Send an enquiry</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="board">
+        <span class="tag">Demonstration website &middot; fictional school</span>
+        <h1>Learning that grows with your child.</h1>
+        <p class="lead">A friendly school for Nursery to Grade 12, with small classes, caring teachers and a focus on curiosity.</p>
+        <div class="cta-row">
+          <a href="#enquire" class="btn btn-yellow">Send an enquiry</a>
+          <a href="#programs" class="btn btn-line">Explore classes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" aria-labelledby="programsTitle">
+    <div class="wrap">
+      <h2 id="programsTitle">Our classes</h2>
+      <p>Choose a stage to see what your child will learn.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="School stages"></div>
+      <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </section>
+
+  <section id="enquire" class="enquire" aria-labelledby="enquireTitle">
+    <div class="wrap">
+      <h2 id="enquireTitle">Admission enquiry</h2>
+      <p>Tell us a little about your child and the school office can get back to you.</p>
+
+      <div class="demo-note" role="note">
+        <strong>Demonstration only.</strong> Maple Grove Demo School does not exist. Please use sample details, not real personal information.
+      </div>
+
+      <div class="banner banner-warn hidden" id="notConnected" role="status">
+        <strong>Backend not connected.</strong> This copy of the demo has no enquiry endpoint configured, so nothing can be saved or sent yet. You can still try the form checks.
+      </div>
+
+      <noscript><div class="banner banner-warn">JavaScript is required to send an enquiry from this page.</div></noscript>
+
+      <form class="enq" id="enquiryForm" method="post" novalidate aria-describedby="privacy">
+        <div class="error-summary hidden" id="errorSummary" role="alert" tabindex="-1"></div>
+
+        <fieldset class="fields" id="fields">
+          <legend class="sr-only">Enquiry details</legend>
+
+          <div class="two">
+            <div class="field">
+              <label for="parentName">Parent or guardian name <span class="req" aria-hidden="true">*</span></label>
+              <input id="parentName" name="parentName" type="text" autocomplete="name" maxlength="80" required aria-required="true" aria-describedby="parentName-error" placeholder="e.g. Maya Thomas">
+              <p class="field-error" id="parentName-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-required="true" aria-describedby="phone-hint phone-error" placeholder="e.g. 98765 43210">
+              <p class="hint" id="phone-hint">10 digits, with or without +91.</p>
+              <p class="field-error" id="phone-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="opt">(optional)</span></label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="email-error" placeholder="you@example.com">
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="childName">Child's name <span class="req" aria-hidden="true">*</span></label>
+              <input id="childName" name="childName" type="text" autocomplete="off" maxlength="60" required aria-required="true" aria-describedby="childName-error" placeholder="e.g. Aarav">
+              <p class="field-error" id="childName-error"></p>
+            </div>
+            <div class="field">
+              <label for="grade">Applying for <span class="req" aria-hidden="true">*</span></label>
+              <select id="grade" name="grade" required aria-required="true" aria-describedby="grade-error">
+                <option value="">Choose a class</option>
+                <option>Nursery</option><option>LKG</option><option>UKG</option>
+                <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option>
+                <option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option>
+                <option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+              </select>
+              <p class="field-error" id="grade-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="visitDate">Preferred campus visit date <span class="opt">(optional)</span></label>
+            <input id="visitDate" name="visitDate" type="date" aria-describedby="visitDate-error">
+            <p class="field-error" id="visitDate-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="message">Anything we should know? <span class="opt">(optional)</span></label>
+            <textarea id="message" name="message" maxlength="500" aria-describedby="message-count message-error" placeholder="Questions, special needs, transport&hellip;"></textarea>
+            <p class="hint" id="message-count">0 / 500</p>
+            <p class="field-error" id="message-error"></p>
+          </div>
+
+          <!-- Honeypot: invisible to people, tempting to bots. Must stay empty. -->
+          <div class="hp" aria-hidden="true">
+            <label for="contactWebsite">Leave this field empty</label>
+            <input id="contactWebsite" name="contact_website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field consent">
+            <label class="check" for="consent">
+              <input id="consent" name="consent" type="checkbox" aria-describedby="consent-error">
+              <span>I agree to be contacted about this enquiry. <span class="req" aria-hidden="true">*</span></span>
+            </label>
+            <p class="field-error" id="consent-error"></p>
+          </div>
+        </fieldset>
+
+        <p class="privacy" id="privacy"><strong>Privacy:</strong> these details are used only to respond to your enquiry. They are saved in the school office's Google Sheet and the office may be notified by email. This is a demo, so please do not enter real personal data.</p>
+
+        <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+        <button class="btn btn-green" id="submitBtn" type="submit">Send enquiry</button>
+      </form>
+
+      <div class="ok hidden" id="resultSaved" role="status" tabindex="-1">
+        <h3 id="savedTitle">Enquiry recorded</h3>
+        <p id="savedText"></p>
+        <p class="ref">Reference: <strong id="savedRef"></strong></p>
+        <button class="btn btn-green" id="again" type="button">Send another enquiry</button>
+      </div>
+
+      <div class="warnbox hidden" id="resultProblem" role="alert" tabindex="-1">
+        <h3 id="problemTitle">We couldn't confirm your enquiry</h3>
+        <p id="problemText"></p>
+        <div class="fallback" id="fallback"></div>
+        <div class="cta-row">
+          <button class="btn btn-green" id="retry" type="button">Try sending again</button>
+          <button class="btn btn-outline" id="edit" type="button">Edit my details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <h2 id="faqTitle">Parent questions</h2>
+      <p class="note-sample">Sample answers for the demonstration.</p>
+      <div class="acc" id="acc">
+        <div><button class="acc-q" type="button" aria-expanded="false" aria-controls="a1">What documents are needed to apply?<i aria-hidden="true"></i></button><div class="acc-a" id="a1"><p>Birth certificate, previous school report card (for Grade 1 and above), two passport photos and an address proof.</p></div></div>
+        <div><button class="acc-q" type="button" aria-expanded="false" aria-controls="a2">What are the school timings?<i aria-hidden="true"></i></button><div class="acc-a" id="a2"><p>Pre-primary 9:00 AM to 12:30 PM. Grades 1 to 12: 8:15 AM to 3:15 PM, Monday to Friday.</p></div></div>
+        <div><button class="acc-q" type="button" aria-expanded="false" aria-controls="a3">Can we visit before applying?<i aria-hidden="true"></i></button><div class="acc-a" id="a3"><p>Of course. Choose a visit date in the enquiry form and the office will arrange a campus tour.</p></div></div>
+        <div><button class="acc-q" type="button" aria-expanded="false" aria-controls="a4">How long does a reply take?<i aria-hidden="true"></i></button><div class="acc-a" id="a4"><p>This is a demonstration, so no reply is sent. A real school would state its own response time here.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contactTitle">
+    <div class="wrap cgrid">
+      <div>
+        <h2 id="contactTitle">School office</h2>
+        <table class="hours" id="hours">
+          <caption class="sr-only">Office hours</caption>
+          <tr data-d="1"><th scope="row">Monday</th><td>8:00 &ndash; 16:00</td></tr>
+          <tr data-d="2"><th scope="row">Tuesday</th><td>8:00 &ndash; 16:00</td></tr>
+          <tr data-d="3"><th scope="row">Wednesday</th><td>8:00 &ndash; 16:00</td></tr>
+          <tr data-d="4"><th scope="row">Thursday</th><td>8:00 &ndash; 16:00</td></tr>
+          <tr data-d="5"><th scope="row">Friday</th><td>8:00 &ndash; 16:00</td></tr>
+          <tr data-d="6"><th scope="row">Saturday</th><td>9:00 &ndash; 12:00</td></tr>
+          <tr data-d="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p>14 Sample Road<br>Sampletown (fictional address)</p>
+        <p class="contact-lines"><strong>Phone:</strong> +91 00000 00000 (sample)<br><strong>Email:</strong> office@example.com (sample)</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; <span id="yr"></span> Maple Grove Demo School &mdash; a fictional school created to demonstrate an enquiry system. Not a real institution.</p>
+</footer>
+
+<nav class="bar" aria-label="Quick links">
+  <a href="#programs">Classes</a><a href="#faq">FAQ</a><a href="#enquire" class="pri">Enquire</a>
+</nav>
+
+<script src="config.js"></script>
+<script src="validation.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenfield Public School (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#17382f; --board-2:#1f4a3e; --chalk:#f7f7f2; --pencil:#ffc83d; --sky:#e3f2f7; --ink:#1c2b27; --soft:#53655f; --line:#d8e4df; --apple:#e2553f;
+  --head:'Young Serif',Georgia,serif; --body:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--ink);background:#fff;line-height:1.6;font-size:16px;padding-bottom:68px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.1rem,8.5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,5.5vw,2.3rem);margin-bottom:.5rem}
+h3{font-size:1.15rem}
+p{color:var(--soft)}
+:focus-visible{outline:3px solid var(--apple);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;border:2px solid transparent;font:700 .95rem var(--body);cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-yellow{background:var(--pencil);color:var(--board)}
+.btn-green{background:var(--board);color:#fff}
+.btn-line{border-color:var(--chalk);color:var(--chalk)}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-size:1.1rem}
+.crest{width:34px;height:34px;border-radius:10px;background:var(--board);display:grid;place-items:center}
+.menu-btn{background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 20px;flex-direction:column}
+.links.open{display:flex}
+.links a{padding:14px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+.links a.btn{margin-top:14px;border:0;color:var(--board)}
+
+/* Hero: chalkboard */
+.hero{background:var(--sky);padding:28px 0 44px}
+.board{background:var(--board);color:var(--chalk);border-radius:18px;border:10px solid #b88a55;padding:28px 22px;box-shadow:0 14px 30px rgba(23,56,47,.25);position:relative}
+.board::after{content:"";position:absolute;left:18px;bottom:-4px;width:46px;height:8px;background:#fff;border-radius:3px;opacity:.9}
+.board p{color:#cfe3da}
+.board .tag{display:inline-block;background:var(--pencil);color:var(--board);font-weight:700;font-size:.85rem;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.board .lead{font-size:1.05rem;margin:14px 0 20px;max-width:46ch}
+.cd{display:flex;gap:10px;margin:0 0 20px}
+.cd div{background:var(--board-2);border:2px dashed rgba(247,247,242,.4);border-radius:12px;padding:8px 14px;text-align:center;min-width:76px}
+.cd b{display:block;font:400 1.7rem var(--head);color:var(--pencil)}
+.cd span{font-size:.78rem;color:#cfe3da}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.stat{background:#fff;border-radius:16px;padding:16px;text-align:center;border:1.5px solid var(--line)}
+.stat b{display:block;font:400 1.9rem var(--head);color:var(--board)}
+.stat span{font-size:.88rem;color:var(--soft)}
+
+/* Tabs / programs */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:20px 0 14px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 .92rem var(--body);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--board);border-color:var(--board);color:#fff}
+.panel{background:var(--sky);border-radius:20px;padding:22px}
+.panel ul{list-style:none;margin-top:12px}
+.panel li{padding:5px 0 5px 26px;position:relative}
+.panel li::before{content:"✎";position:absolute;left:0;color:var(--apple)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:.85rem}
+
+/* Notices */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;margin-top:16px}
+.chip{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 .88rem var(--body);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--board);border-color:var(--board);color:#fff}
+.notice{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.nd{flex:none;width:58px;text-align:center;border-radius:12px;background:var(--sky);padding:6px 0}
+.nd b{display:block;font:400 1.3rem var(--head)}
+.nd span{font-size:.78rem;font-weight:700;color:var(--board)}
+.kind{display:inline-block;font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:2px}
+.k-Exams{background:#ffe1dc;color:#a3321f}.k-Events{background:#e0f0ff;color:#14538a}.k-Holidays{background:#e0f5e5;color:#1d6b35}.k-Notice{background:#fff0c4;color:#7a5a00}
+.soon{color:var(--apple);font-weight:700;font-size:.85rem}
+
+/* Fees */
+.fees{background:var(--board);color:var(--chalk)}
+.fees h2{color:#fff}.fees p{color:#cfe3da}
+.fgrid{display:grid;gap:20px;margin-top:18px}
+.fcard{background:var(--board-2);border-radius:20px;padding:22px}
+.fcard label{display:grid;gap:6px;font-weight:700;font-size:.9rem;margin-bottom:14px}
+select,input,textarea{font:inherit;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+textarea{padding:12px 14px;min-height:90px;resize:vertical}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--board);box-shadow:0 0 0 3px rgba(255,200,61,.5)}
+.toggle{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600;margin-bottom:6px;cursor:pointer}
+.toggle input{width:22px;height:22px;min-height:0;accent-color:var(--pencil)}
+.est{background:var(--chalk);color:var(--ink);border-radius:20px;padding:22px}
+.est .big{font:400 2.4rem var(--head);color:var(--board)}
+.est table{width:100%;border-collapse:collapse;margin-top:12px}
+.est td{padding:8px 0;border-bottom:1px solid var(--line)}
+.est td:last-child{text-align:right;font-weight:700}
+
+/* Enquiry */
+form.enq{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:14px;margin-top:18px}
+form.enq label{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+.two{display:grid;gap:14px}
+.err{color:#b3261e;font-size:.88rem;min-height:1.3em}
+.ok{background:var(--sky);border:2px solid var(--board);border-radius:20px;padding:22px;margin-top:18px}
+.ok p{color:var(--ink)}
+.hidden{display:none!important}
+
+/* Facilities, faculty */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{background:var(--sky);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem}
+.cards{display:grid;gap:14px;margin-top:20px}
+.fac{display:flex;gap:14px;align-items:center;background:var(--sky);border-radius:18px;padding:18px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 1.2rem var(--head);flex:none}
+
+/* FAQ */
+.acc{border-top:1px solid var(--line);margin-top:18px}
+.acc-q{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:12px 0;text-align:left;font:700 1rem var(--body);color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line)}
+.acc-q i{width:22px;height:22px;position:relative;flex:none}
+.acc-q i::before,.acc-q i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:var(--apple);transform:translate(-50%,-50%);transition:.2s}
+.acc-q i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc-q[aria-expanded="true"] i::after{transform:translate(-50%,-50%)}
+.acc-a{display:none;padding:10px 0 16px;max-width:60ch}
+.acc-q[aria-expanded="true"]+.acc-a{display:block}
+
+.contact{background:var(--sky)}
+.cgrid{display:grid;gap:24px}
+.hours{width:100%;border-collapse:collapse;margin-top:10px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+footer{background:var(--board);color:#bcd3ca;text-align:center;padding:26px 18px;font-size:.88rem}
+
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+.bar a{min-height:46px;display:grid;place-items:center;border-radius:12px;text-decoration:none;font-weight:700;font-size:.9rem;background:var(--sky)}
+.bar a.pri{background:var(--pencil);color:var(--board)}
+
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .bar,.menu-btn{display:none}
+  .links{display:flex;position:static;flex-direction:row;align-items:center;gap:20px;border:0;padding:0;background:none}
+  .links a{border:0;padding:0;font-size:.95rem}
+  .links a.btn{margin:0;padding:0 20px;min-height:42px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .fgrid,.cgrid{grid-template-columns:1fr 1fr;align-items:start}
+  .two{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .board{padding:40px 36px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Greenfield Public School home">
+      <span class="crest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc83d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span>
+      Greenfield
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#programs">Classes</a><a href="#notices">Notices</a><a href="#fees">Fees</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#enquire" class="btn btn-yellow">Apply now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="board">
+        <span class="tag" id="sessionTag">Admissions open</span>
+        <h1>Learning that grows with your child.</h1>
+        <p class="lead">A friendly school for Nursery to Grade 12, with small classes, caring teachers and a focus on curiosity.</p>
+        <div class="cd" id="cd" aria-label="Time left to apply"></div>
+        <div class="cta-row">
+          <a href="#enquire" class="btn btn-yellow">Send an enquiry</a>
+          <a href="#fees" class="btn btn-line">Estimate fees</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1,200</b><span>Students</span></div>
+        <div class="stat"><b>25:1</b><span>Student–teacher ratio</span></div>
+        <div class="stat"><b>30</b><span>Years of teaching</span></div>
+        <div class="stat"><b>98%</b><span>Board exam pass rate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+      <h2>Our classes</h2>
+      <p>Choose a stage to see what your child will learn.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="School stages"></div>
+      <div class="panel" id="panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="notices" style="background:var(--sky)">
+    <div class="wrap">
+      <h2>Notice board</h2>
+      <div class="chips" id="nChips" role="group" aria-label="Notice type"></div>
+      <div id="nList"></div>
+    </div>
+  </section>
+
+  <section id="fees" class="fees">
+    <div class="wrap">
+      <h2>Fee estimator</h2>
+      <p>Choose a grade and extras for a quick estimate. These are sample fees for the demo.</p>
+      <div class="fgrid">
+        <div class="fcard">
+          <label>Grade
+            <select id="grade"></select>
+          </label>
+          <label class="toggle"><input type="checkbox" id="bus"> School bus (+$40 a month)</label>
+          <label class="toggle"><input type="checkbox" id="meal"> Lunch plan (+$30 a month)</label>
+          <label class="toggle"><input type="checkbox" id="sib"> Sibling already studies here (5% off tuition)</label>
+        </div>
+        <div class="est" aria-live="polite">
+          <div>Estimated monthly fee</div>
+          <div class="big" id="monthly">$0</div>
+          <table>
+            <tr><td>Tuition</td><td id="rTui">$0</td></tr>
+            <tr><td>Bus</td><td id="rBus">$0</td></tr>
+            <tr><td>Lunch</td><td id="rMeal">$0</td></tr>
+            <tr><td>Yearly total (12 months)</td><td id="rYear">$0</td></tr>
+            <tr><td>One-time admission fee</td><td>$200</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquire">
+    <div class="wrap">
+      <h2>Admission enquiry</h2>
+      <p>Tell us a little about your child and we'll call you within one working day. This is a demo form. Nothing is sent or saved.</p>
+      <form class="enq" id="enq" novalidate>
+        <div class="two">
+          <label>Parent or guardian name<input id="pn" autocomplete="name" placeholder="e.g. Maya Thomas"></label>
+          <label>Phone number<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 555 123 4567"></label>
+        </div>
+        <div class="two">
+          <label>Child's name<input id="cn" placeholder="e.g. Aarav"></label>
+          <label>Applying for grade<select id="eg"></select></label>
+        </div>
+        <label>Preferred campus visit date<input id="vd" type="date"></label>
+        <label>Anything we should know? (optional)<textarea id="msg" placeholder="Questions, special needs, transport…"></textarea></label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn btn-green" type="submit">Send enquiry</button>
+      </form>
+      <div class="ok hidden" id="ok" role="status">
+        <h3>Enquiry received</h3>
+        <p id="okTxt" style="margin-top:6px"></p>
+        <button class="btn btn-green" id="again" style="margin-top:14px">Send another</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--sky)">
+    <div class="wrap">
+      <h2>Campus &amp; facilities</h2>
+      <div class="tags">
+        <span class="tag">Science labs</span><span class="tag">Computer lab</span><span class="tag">Library</span><span class="tag">Playground</span><span class="tag">Indoor sports hall</span><span class="tag">Art room</span><span class="tag">Music room</span><span class="tag">Medical room</span><span class="tag">CCTV &amp; secure gates</span><span class="tag">Bus service</span>
+      </div>
+      <h2 style="margin-top:40px">Meet our teachers</h2>
+      <div class="cards">
+        <div class="fac" style="background:#fff"><div class="av" style="background:#17382f">SR</div><div><h3>Mrs. S. Rao</h3><p>Principal · 22 years teaching</p></div></div>
+        <div class="fac" style="background:#fff"><div class="av" style="background:#e2553f">JM</div><div><h3>Mr. J. Mathew</h3><p>Head of Science</p></div></div>
+        <div class="fac" style="background:#fff"><div class="av" style="background:#2a7aa8">NK</div><div><h3>Ms. N. Khan</h3><p>Primary coordinator</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Parent questions</h2>
+      <div class="acc" id="acc">
+        <div><button class="acc-q" aria-expanded="false">What documents are needed to apply?<i aria-hidden="true"></i></button><div class="acc-a"><p>Birth certificate, previous school report card (for Grade 1 and above), two passport photos and an address proof.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">What are the school timings?<i aria-hidden="true"></i></button><div class="acc-a"><p>Pre-primary 9:00 AM to 12:30 PM. Grades 1 to 12: 8:15 AM to 3:15 PM, Monday to Friday.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">Is school transport available?<i aria-hidden="true"></i></button><div class="acc-a"><p>Yes. Buses run on 14 routes with a staff attendant on every bus. Tick the bus option in the fee estimator for the cost.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">Can we visit before applying?<i aria-hidden="true"></i></button><div class="acc-a"><p>Of course. Choose a visit date in the enquiry form and we'll arrange a campus tour with the principal.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">Do you offer scholarships?<i aria-hidden="true"></i></button><div class="acc-a"><p>Merit and need-based scholarships are available from Grade 6. Ask our office for the form.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap cgrid">
+      <div>
+        <h2>School office</h2>
+        <table class="hours" id="hours" aria-label="Office hours">
+          <tr data-d="1"><td>Monday</td><td>8:00 – 16:00</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>8:00 – 16:00</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>8:00 – 16:00</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>8:00 – 16:00</td></tr>
+          <tr data-d="5"><td>Friday</td><td>8:00 – 16:00</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>9:00 – 12:00</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p>12 Orchard Road<br>Springfield</p>
+        <p style="margin-top:12px"><a href="tel:+10000000000"><b style="color:var(--ink)">(000) 000-0000</b></a><br><a href="mailto:office@example.com">office@example.com</a></p>
+        <p style="margin-top:12px">Visitors please report to the front desk and carry a photo ID.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Greenfield Public School. Demo website, not a real school.</footer>
+
+<div class="bar">
+  <a href="#notices">Notices</a><a href="#fees">Fees</a><a href="#enquire" class="pri">Apply</a>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date();
+
+/* Menu */
+$('menuBtn').addEventListener('click',()=>{
+  const o=$('links').classList.toggle('open');
+  $('menuBtn').setAttribute('aria-expanded',o);
+  $('menuBtn').setAttribute('aria-label',o?'Close menu':'Open menu');
+});
+$('links').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('links').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}));
+
+/* Admission countdown: next March 31 */
+let dl=new Date(now.getFullYear(),2,31,23,59,59);
+if(dl<now)dl=new Date(now.getFullYear()+1,2,31,23,59,59);
+const sy=dl.getFullYear();
+$('sessionTag').textContent=`Admissions open for ${sy}–${String(sy+1).slice(2)}`;
+function tick(){
+  const ms=Math.max(0,dl-new Date());
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  $('cd').innerHTML=`<div><b>${d}</b><span>days</span></div><div><b>${h}</b><span>hours</span></div><div><b>${m}</b><span>mins</span></div>`;
+}
+tick();setInterval(tick,30000);
+
+/* Programs */
+const STAGES={
+ 'Pre-primary':{age:'Ages 3 to 5',grades:'Nursery, LKG, UKG',subs:['Play-based learning','Phonics and early numbers','Art, music and movement','Story time and show-and-tell'],note:'Warm, small groups with two adults in every room.'},
+ 'Primary':{age:'Ages 6 to 10',grades:'Grades 1 to 5',subs:['English, Maths, Environmental Science','Second language and computers','Weekly library and sports periods','Reading and handwriting support'],note:'Strong basics in reading, writing and number sense.'},
+ 'Middle':{age:'Ages 11 to 13',grades:'Grades 6 to 8',subs:['Science, Social Studies, Maths, English','Coding and robotics club','Group projects and science fair','Languages: Hindi, Tamil or French'],note:'Hands-on projects that build confidence and teamwork.'},
+ 'Secondary':{age:'Ages 14 to 17',grades:'Grades 9 to 12',subs:['Streams: Science, Commerce, Humanities','Board exam preparation and mock tests','Career counselling and internships','Debate, Model UN and sports teams'],note:'Focused exam support alongside leadership activities.'}
+};
+let stage='Pre-primary';
+function renderStage(){
+  $('tabs').innerHTML='';
+  Object.keys(STAGES).forEach(k=>{
+    const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=k;b.setAttribute('aria-selected',k===stage);
+    b.onclick=()=>{stage=k;renderStage()};$('tabs').appendChild(b);
+  });
+  const s=STAGES[stage];
+  $('panel').innerHTML=`<h3>${stage}</h3><div class="meta"><span class="pill">${s.grades}</span><span class="pill">${s.age}</span></div><p style="color:var(--ink)">${s.note}</p><ul>${s.subs.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+renderStage();
+
+/* Notices */
+const NOTICES=[
+ [2,'Exams','Unit test 2 begins','Grades 6 to 12. Timetable is on the class WhatsApp group.'],
+ [4,'Events','Annual sports day','Parents are welcome from 9:00 AM at the main ground.'],
+ [6,'Notice','Parent–teacher meeting','Slots by class. Please bring your child\'s diary.'],
+ [9,'Holidays','School closed','Public holiday. Classes resume the next working day.'],
+ [13,'Events','Science exhibition','Projects from Grades 5 to 10 on display in the hall.'],
+ [18,'Exams','Half-yearly exams start','Grades 1 to 12. Admit cards are given a week before.']
+];
+let nf='All';
+function renderNotices(){
+  const types=['All','Exams','Events','Holidays','Notice'];
+  $('nChips').innerHTML='';
+  types.forEach(t=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.setAttribute('aria-pressed',nf===t);b.onclick=()=>{nf=t;renderNotices()};$('nChips').appendChild(b)});
+  const list=$('nList');list.innerHTML='';
+  NOTICES.filter(n=>nf==='All'||n[1]===nf).forEach(([off,k,t,d])=>{
+    const dt=new Date(now.getTime()+off*864e5);
+    const el=document.createElement('div');el.className='notice';
+    el.innerHTML=`<div class="nd"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString(undefined,{month:'short'})}</span></div><div><span class="kind k-${k}">${k}</span> ${off<=3?'<span class="soon">Coming up soon</span>':''}<h3 style="margin-top:2px">${t}</h3><p>${d}</p></div>`;
+    list.appendChild(el);
+  });
+}
+renderNotices();
+
+/* Grades & fees */
+const GRADES=['Nursery','LKG','UKG',...Array.from({length:12},(_,i)=>'Grade '+(i+1))];
+const lvl=g=>{const i=GRADES.indexOf(g);return i<3?'pre':i<8?'pri':i<11?'mid':'sec'};
+const TUITION={pre:120,pri:150,mid:180,sec:220};
+['grade','eg'].forEach(id=>{
+  const s=$(id);
+  if(id==='eg'){s.innerHTML='<option value="">Choose a grade</option>'}
+  GRADES.forEach(g=>{const o=document.createElement('option');o.textContent=g;o.value=g;s.appendChild(o)});
+});
+$('grade').value='Grade 1';
+const usd=n=>'$'+Math.round(n).toLocaleString();
+function calc(){
+  let t=TUITION[lvl($('grade').value)];
+  if($('sib').checked)t*=0.95;
+  const b=$('bus').checked?40:0,m=$('meal').checked?30:0;
+  const mo=t+b+m;
+  $('monthly').textContent=usd(mo);$('rTui').textContent=usd(t);$('rBus').textContent=usd(b);$('rMeal').textContent=usd(m);$('rYear').textContent=usd(mo*12);
+}
+['grade','bus','meal','sib'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+/* Enquiry */
+const vd=$('vd');vd.min=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('enq').addEventListener('submit',e=>{
+  e.preventDefault();
+  const pn=$('pn').value.trim(),ph=$('ph').value.trim(),cn=$('cn').value.trim(),g=$('eg').value;
+  const err=$('err');
+  if(!pn)return err.textContent='Enter the parent or guardian name.';
+  if(ph.replace(/\D/g,'').length<7)return err.textContent='Enter a phone number we can call.';
+  if(!cn)return err.textContent="Enter your child's name.";
+  if(!g)return err.textContent='Choose the grade you are applying for.';
+  err.textContent='';
+  const v=vd.value?` We've noted your visit request for ${new Date(vd.value+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}.`:'';
+  $('okTxt').textContent=`Thank you, ${pn.split(' ')[0]}. We've received your enquiry for ${cn} (${g}).${v} Our office will call ${ph} within one working day.`;
+  $('enq').classList.add('hidden');$('ok').classList.remove('hidden');$('ok').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('again').addEventListener('click',()=>{$('enq').reset();$('ok').classList.add('hidden');$('enq').classList.remove('hidden')});
+
+/* FAQ */
+const qs=[...document.querySelectorAll('.acc-q')];
+qs.forEach(q=>q.addEventListener('click',()=>{const w=q.getAttribute('aria-expanded')==='true';qs.forEach(x=>x.setAttribute('aria-expanded','false'));q.setAttribute('aria-expanded',String(!w))}));
+
+/* Misc */
+const row=document.querySelector(`#hours tr[data-d="${now.getDay()}"]`);if(row)row.style.fontWeight='700';
+$('yr').textContent=now.getFullYear();
+</script>
+</body>
+</html>

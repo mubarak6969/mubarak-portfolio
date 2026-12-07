@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Square Mall (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14142b; --ink-soft:#575772; --paper:#fbfbfd; --tint:#efedfd;
+  --violet:#5b3df5; --lime:#c8f34d; --coral:#ff6b4a; --line:#e1dff2;
+  --head:'Unbounded','Arial Black',sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px;padding-bottom:70px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,8.5vw,3.6rem)}
+h2{font-size:clamp(1.4rem,5vw,2rem);margin-bottom:.5rem}
+h3{font-size:1rem;font-weight:500}
+p{color:var(--ink-soft)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:14px;border:2px solid transparent;font:700 .95rem var(--body);cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--violet);color:#fff}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-weight:700;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--violet);box-shadow:8px 4px 0 -2px var(--lime)}
+.menu-btn{background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:6px 20px 20px;flex-direction:column}
+.links.open{display:flex}
+.links a{padding:14px 0;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line)}
+
+/* Hero */
+.hero{background:var(--violet);color:#fff;padding:40px 0 48px;overflow:hidden}
+.hero p{color:#dcd5ff}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lime)}
+.dot.closed{background:var(--coral)}
+.hero .lead{font-size:1.05rem;margin:16px 0 22px;max-width:44ch}
+.finder{display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;max-width:520px}
+.finder input{flex:1;min-width:0;border:0;background:none;font:inherit;padding:0 12px;min-height:46px;color:var(--ink)}
+.finder input:focus{outline:none}
+.finder .btn{min-height:46px;padding:0 18px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick a{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;text-decoration:none}
+
+/* Directory */
+.tools{display:grid;gap:10px;margin:20px 0 6px}
+.search{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;color:var(--ink)}
+.search:focus{outline:none;border-color:var(--violet)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 .88rem var(--body);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{font-size:.9rem;color:var(--ink-soft);margin:6px 0 4px}
+.stores{display:grid;gap:10px;margin-top:8px}
+.store{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.logo-sq{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 1.1rem var(--head);color:#fff;flex:none}
+.store .meta{flex:1;min-width:0}
+.store .meta b{display:block}
+.store .meta span{font-size:.85rem;color:var(--ink-soft)}
+.pin{min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--violet);background:none;color:var(--violet);font:700 .85rem var(--body);cursor:pointer}
+.none{padding:24px;text-align:center;background:var(--tint);border-radius:16px}
+
+/* Map */
+.map-sec{background:var(--tint)}
+.floors{display:flex;gap:8px;margin:16px 0}
+.map-box{background:#fff;border-radius:20px;padding:14px;border:1.5px solid var(--line)}
+.map-box svg{width:100%;height:auto;display:block}
+.zone{fill:#f3f1ff;stroke:#b9b0f7;stroke-width:1.5;transition:fill .2s}
+.zone.hl{fill:var(--violet)}
+.zt{font:700 14px var(--head);fill:#7d6fd6;pointer-events:none}
+.zone.hl+.zt{fill:#fff}
+.caption{margin-top:12px;font-weight:700;min-height:1.5em}
+
+/* Deals */
+.deals{display:grid;gap:12px;margin-top:20px}
+.deal{border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.d1{background:var(--lime)}.d2{background:var(--coral);color:#fff}.d3{background:var(--ink);color:#fff}
+.deal p{color:inherit;opacity:.85}
+.deal .big{font:700 2rem var(--head);margin:6px 0}
+.deal .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.code{font-weight:700;border:2px dashed currentColor;border-radius:10px;padding:4px 10px;font-size:.88rem}
+.save{min-height:42px;padding:0 16px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font:700 .88rem var(--body);cursor:pointer}
+.save[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.saved-note{margin-top:14px;font-weight:700;color:var(--violet)}
+
+/* Events */
+.ev{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.date{flex:none;width:62px;text-align:center;border-radius:14px;background:var(--tint);padding:8px 0}
+.date b{display:block;font:700 1.4rem var(--head)}
+.date span{font-size:.8rem;font-weight:700;color:var(--violet)}
+
+/* Dining & services */
+.grid2{display:grid;gap:14px;margin-top:20px}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{background:var(--tint);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:700}
+.bar-row{margin:12px 0}
+.bar-row .top{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem}
+.meter{height:10px;border-radius:6px;background:var(--tint);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+input[type=range]{width:100%;accent-color:var(--violet);margin:12px 0}
+.fee{font:700 2rem var(--head);color:var(--violet)}
+
+/* Visit */
+.visit{background:var(--ink);color:#fff}
+.visit h2{color:#fff}.visit p{color:#b8b8d4}
+.hours{width:100%;border-collapse:collapse;margin-top:12px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.hours td:last-child{text-align:right;font-weight:700}
+.today td{color:var(--lime)}
+.info-grid{display:grid;gap:28px}
+.news{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.news input{flex:1;min-width:180px;min-height:48px;border-radius:12px;border:0;padding:0 14px;font:inherit}
+.msg{margin-top:8px;min-height:1.3em;font-weight:700;color:var(--lime)}
+.msg.bad{color:#ffb3a3}
+footer{padding:26px 0;text-align:center;font-size:.88rem;color:var(--ink-soft)}
+
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:8px;padding:10px 14px;background:var(--paper);border-top:1px solid var(--line)}
+.bar a{flex:1;min-height:46px;display:grid;place-items:center;border-radius:12px;text-decoration:none;font-weight:700;font-size:.9rem;background:var(--tint)}
+.bar a.pri{background:var(--violet);color:#fff}
+
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .bar,.menu-btn{display:none}
+  .links{display:flex;position:static;flex-direction:row;gap:22px;border:0;padding:0;background:none}
+  .links a{border:0;padding:0;font-size:.95rem}
+  .tools{grid-template-columns:1fr auto;align-items:center}
+  .stores{grid-template-columns:1fr 1fr}
+  .deals{grid-template-columns:repeat(3,1fr)}
+  .grid2,.info-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Orbit Square home"><b></b>Orbit Square</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#stores">Stores</a><a href="#map">Map</a><a href="#deals">Deals</a><a href="#events">Events</a><a href="#services">Dining &amp; parking</a><a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Checking hours…</span></div>
+        <h1>Shop. Eat. Hang out. All in one place.</h1>
+        <p class="lead">120+ stores, a food court, a cinema and free weekend events for the whole family.</p>
+        <form class="finder" id="finder" role="search">
+          <input type="search" id="heroQ" placeholder="Find a store or brand" aria-label="Find a store or brand">
+          <button class="btn btn-lime" type="submit">Search</button>
+        </form>
+        <div class="quick">
+          <a href="#deals">This week's deals</a><a href="#events">Events</a><a href="#services">Parking</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stores">
+    <div class="wrap">
+      <h2>Store directory</h2>
+      <p>Search by name or filter by category and floor. Tap "Map" to see where a store is.</p>
+      <div class="tools">
+        <input class="search" id="q" type="search" placeholder="Search stores" aria-label="Search stores">
+        <div class="chips" id="floorChips" role="group" aria-label="Floor"></div>
+      </div>
+      <div class="chips" id="catChips" role="group" aria-label="Category"></div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="stores" id="storeList"></div>
+    </div>
+  </section>
+
+  <section id="map" class="map-sec">
+    <div class="wrap">
+      <h2>Mall map</h2>
+      <p>Pick a floor, or tap Map on any store to highlight its zone.</p>
+      <div class="floors" id="mapFloors" role="group" aria-label="Map floor"></div>
+      <div class="map-box">
+        <svg viewBox="0 0 320 230" role="img" aria-label="Floor plan with zones A to D">
+          <rect x="4" y="4" width="312" height="222" rx="16" fill="#fff" stroke="#e1dff2" stroke-width="2"/>
+          <rect class="zone" id="zA" x="14" y="14" width="136" height="92" rx="10"/><text class="zt" x="82" y="66" text-anchor="middle">A</text>
+          <rect class="zone" id="zB" x="170" y="14" width="136" height="92" rx="10"/><text class="zt" x="238" y="66" text-anchor="middle">B</text>
+          <rect class="zone" id="zC" x="14" y="124" width="136" height="92" rx="10"/><text class="zt" x="82" y="176" text-anchor="middle">C</text>
+          <rect class="zone" id="zD" x="170" y="124" width="136" height="92" rx="10"/><text class="zt" x="238" y="176" text-anchor="middle">D</text>
+          <circle cx="160" cy="115" r="22" fill="#c8f34d"/><text x="160" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="#14142b" font-family="sans-serif">Atrium</text>
+        </svg>
+        <div class="caption" id="caption">Select a store to see its zone.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deals">
+    <div class="wrap">
+      <h2>This week's deals</h2>
+      <p>Tap Save to keep a deal. Show the code at the store.</p>
+      <div class="deals" id="dealList"></div>
+      <div class="saved-note" id="savedNote"></div>
+    </div>
+  </section>
+
+  <section id="events" style="background:var(--tint)">
+    <div class="wrap">
+      <h2>Events</h2>
+      <div id="evList"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Dining, parking &amp; services</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Food court &amp; restaurants</h3>
+          <div class="tags"><span class="tag">Pizza</span><span class="tag">Burgers</span><span class="tag">Biryani</span><span class="tag">Sushi</span><span class="tag">Coffee</span><span class="tag">Desserts</span><span class="tag">Vegan</span></div>
+          <h3 style="margin-top:22px">Services</h3>
+          <div class="tags"><span class="tag">ATMs</span><span class="tag">Free Wi-Fi</span><span class="tag">Lockers</span><span class="tag">Wheelchair loan</span><span class="tag">Baby room</span><span class="tag">Gift cards</span><span class="tag">Kids play zone</span></div>
+        </div>
+        <div class="panel">
+          <h3>Parking right now</h3>
+          <div id="park"></div>
+          <h3 style="margin-top:22px">Parking fee estimate</h3>
+          <input type="range" id="hrs" min="0.5" max="10" step="0.5" value="2" aria-label="Hours parked">
+          <div>Parked for <b id="hrsTxt">2 hours</b>: <span class="fee" id="fee">$2</span></div>
+          <p style="font-size:.85rem;margin-top:6px">First 30 minutes free, then $2 per hour, daily maximum $12. Sample rates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap info-grid">
+      <div>
+        <h2>Opening hours</h2>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Monday</td><td>10:00 – 21:00</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>10:00 – 21:00</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>10:00 – 21:00</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>10:00 – 21:00</td></tr>
+          <tr data-d="5"><td>Friday</td><td>10:00 – 22:00</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>10:00 – 22:00</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>11:00 – 20:00</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Visit us</h2>
+        <p>200 Central Avenue<br>Springfield<br><a href="tel:+10000000000"><b style="color:#fff">(000) 000-0000</b></a></p>
+        <p style="margin-top:10px">Bus 12 and 45 stop at the north entrance. Metro: Orbit Square station.</p>
+        <h3 style="margin-top:24px;color:#fff">Get deals by email</h3>
+        <form class="news" id="news" novalidate>
+          <input type="email" id="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+          <button class="btn btn-lime" type="submit">Sign up</button>
+        </form>
+        <div class="msg" id="newsMsg" role="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Orbit Square Mall. Demo website, not a real mall. Nothing is sent or saved.</div></footer>
+
+<div class="bar">
+  <a href="#stores" class="pri">Stores</a><a href="#deals">Deals</a><a href="#services">Parking</a>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date();
+
+// Menu
+$('menuBtn').addEventListener('click',()=>{
+  const o=$('links').classList.toggle('open');
+  $('menuBtn').setAttribute('aria-expanded',o);
+  $('menuBtn').setAttribute('aria-label',o?'Close menu':'Open menu');
+});
+$('links').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('links').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}));
+
+// Open now
+const HOURS={0:[11,20],1:[10,21],2:[10,21],3:[10,21],4:[10,21],5:[10,22],6:[10,22]};
+(function(){
+  const [o,c]=HOURS[now.getDay()];const h=now.getHours()+now.getMinutes()/60;
+  const open=h>=o&&h<c;
+  const f=x=>`${((x+11)%12)+1}${x<12?'am':'pm'}`;
+  $('dot').classList.toggle('closed',!open);
+  $('statusTxt').textContent=open?`Open now until ${f(c)}`:`Closed now. Opens ${h<o?'today':'tomorrow'} at ${f(h<o?o:HOURS[(now.getDay()+1)%7][0])}`;
+  const row=document.querySelector(`#hours tr[data-d="${now.getDay()}"]`);if(row)row.classList.add('today');
+})();
+
+// Store data: [name, category, floor, zone, note]
+const STORES=[
+ ['Urban Thread','Fashion','G','A','Men & women'],['Denim Lab','Fashion','1','B','Jeans & jackets'],['Sole Street','Fashion','2','C','Sneakers'],
+ ['VoltHub','Electronics','G','D','Phones & laptops'],['Pixel Planet','Electronics','1','A','Gaming & TVs'],['SoundNest','Electronics','2','B','Headphones & audio'],
+ ['Glow Theory','Beauty','G','B','Skincare & makeup'],['Scent & Co.','Beauty','1','C','Fragrance'],['Trim Studio','Beauty','2','D','Salon & barber'],
+ ['Tiny Steps','Kids','1','D','Kids clothing'],['Toy Orbit','Kids','2','A','Toys & games'],['Brick Lane','Kids','G','C','Building sets'],
+ ['Nest Living','Home','1','B','Furniture & decor'],['Cozy Corner','Home','2','C','Bedding & rugs'],['Kitchen Works','Home','G','A','Cookware'],
+ ['Slice Society','Food','2','D','Pizza'],['Bean Bar','Food','G','D','Coffee & snacks'],['Spice Route','Food','2','B','Biryani & curries'],['Sweet Spot','Food','1','C','Desserts']
+];
+const COLORS=['#5b3df5','#ff6b4a','#14142b','#1f9d8f','#b05a78','#c28a1d'];
+const CATS=['All','Fashion','Electronics','Beauty','Kids','Home','Food'];
+const FLOORS=['All','G','1','2'];
+let cat='All',floor='All',query='';
+
+function chipRow(el,list,get,set,fmt){
+  el.innerHTML='';
+  list.forEach(v=>{
+    const b=document.createElement('button');b.type='button';b.className='chip';
+    b.textContent=fmt?fmt(v):v;b.setAttribute('aria-pressed',get()===v);
+    b.onclick=()=>{set(v);renderFilters();renderStores()};
+    el.appendChild(b);
+  });
+}
+const floorName=f=>f==='All'?'All floors':f==='G'?'Ground':'Floor '+f;
+function renderFilters(){
+  chipRow($('catChips'),CATS,()=>cat,v=>cat=v);
+  chipRow($('floorChips'),FLOORS,()=>floor,v=>floor=v,floorName);
+}
+function renderStores(){
+  const q=query.trim().toLowerCase();
+  const list=STORES.filter(s=>(cat==='All'||s[1]===cat)&&(floor==='All'||s[2]===floor)&&(!q||(s[0]+' '+s[1]+' '+s[4]).toLowerCase().includes(q)));
+  $('count').textContent=`${list.length} store${list.length===1?'':'s'}`;
+  const box=$('storeList');box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="none">No stores match. Try a different word or clear the filters.</div>';return}
+  list.forEach(s=>{
+    const i=STORES.indexOf(s);
+    const d=document.createElement('div');d.className='store';
+    d.innerHTML=`<div class="logo-sq" style="background:${COLORS[i%COLORS.length]}">${s[0][0]}</div><div class="meta"><b>${s[0]}</b><span>${s[4]} · ${floorName(s[2])}, Zone ${s[3]}</span></div>`;
+    const b=document.createElement('button');b.className='pin';b.textContent='Map';b.setAttribute('aria-label','Show '+s[0]+' on map');
+    b.onclick=()=>showOnMap(s);
+    d.appendChild(b);box.appendChild(d);
+  });
+}
+$('q').addEventListener('input',e=>{query=e.target.value;renderStores()});
+$('finder').addEventListener('submit',e=>{
+  e.preventDefault();query=$('heroQ').value;$('q').value=query;cat='All';floor='All';
+  renderFilters();renderStores();$('stores').scrollIntoView({behavior:'smooth'});
+});
+
+// Map
+let mapFloor='G';
+function renderMapFloors(){
+  const b=$('mapFloors');b.innerHTML='';
+  ['G','1','2'].forEach(f=>{
+    const x=document.createElement('button');x.type='button';x.className='chip';x.textContent=floorName(f);
+    x.setAttribute('aria-pressed',mapFloor===f);
+    x.onclick=()=>{mapFloor=f;clearZones();$('caption').textContent=`Showing ${floorName(f)}. Select a store to highlight its zone.`;renderMapFloors()};
+    b.appendChild(x);
+  });
+}
+function clearZones(){['A','B','C','D'].forEach(z=>$('z'+z).classList.remove('hl'))}
+function showOnMap(s){
+  mapFloor=s[2];renderMapFloors();clearZones();
+  $('z'+s[3]).classList.add('hl');
+  $('caption').textContent=`${s[0]}: ${floorName(s[2])}, Zone ${s[3]}`;
+  $('map').scrollIntoView({behavior:'smooth'});
+}
+
+// Deals
+const DEALS=[
+ ['d1','Urban Thread','30% off','Any full-price jacket',`ORBIT30`,7],
+ ['d2','Slice Society','2 for 1','Large pizzas, dine in',`PIZZA2`,3],
+ ['d3','VoltHub','$50 off','Phones above $400',`VOLT50`,10]
+];
+const saved=new Set();
+function renderDeals(){
+  const box=$('dealList');box.innerHTML='';
+  DEALS.forEach(([cls,store,big,txt,code,days])=>{
+    const end=new Date(now.getTime()+days*864e5).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    const d=document.createElement('div');d.className='deal '+cls;
+    d.innerHTML=`<h3>${store}</h3><div class="big">${big}</div><p>${txt}. Ends ${end}.</p><div class="row"><span class="code">${code}</span></div>`;
+    const b=document.createElement('button');b.className='save';b.textContent=saved.has(code)?'Saved ✓':'Save deal';b.setAttribute('aria-pressed',saved.has(code));
+    b.onclick=()=>{saved.has(code)?saved.delete(code):saved.add(code);renderDeals()};
+    d.querySelector('.row').appendChild(b);box.appendChild(d);
+  });
+  $('savedNote').textContent=saved.size?`${saved.size} deal${saved.size>1?'s':''} saved. Codes: ${[...saved].join(', ')}`:'';
+}
+
+// Events
+const EVENTS=[[1,'Live music night','Atrium · 6:00 PM · Free'],[3,'Kids art workshop','Level 2 play zone · 11:00 AM · Free, register at desk'],[6,'Weekend fashion pop-up','Zone A, Ground · 12:00 PM'],[9,'Food festival','Food court · All day']];
+EVENTS.forEach(([n,t,d])=>{
+  const dt=new Date(now.getTime()+n*864e5);
+  const el=document.createElement('div');el.className='ev';
+  el.innerHTML=`<div class="date"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString(undefined,{month:'short'})}</span></div><div><b>${t}</b><p>${d}</p></div>`;
+  $('evList').appendChild(el);
+});
+
+// Parking
+const LEVELS=[['P1 Ground',92,'#ff6b4a'],['P2 Basement',64,'#c28a1d'],['P3 Rooftop',28,'#1f9d8f']];
+LEVELS.forEach(([n,p,c])=>{
+  const r=document.createElement('div');r.className='bar-row';
+  r.innerHTML=`<div class="top"><span>${n}</span><span>${p>=90?'Almost full':(100-p)+'% free'}</span></div><div class="meter"><i style="width:${p}%;background:${c}"></i></div>`;
+  $('park').appendChild(r);
+});
+function fee(){
+  const h=parseFloat($('hrs').value);
+  const f=h<=0.5?0:Math.min(12,Math.ceil(h-0.5)*2);
+  $('hrsTxt').textContent=h+(h===1?' hour':' hours');
+  $('fee').textContent=f===0?'Free':'$'+f;
+}
+$('hrs').addEventListener('input',fee);fee();
+
+// Newsletter
+$('news').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('email').value.trim(),m=$('newsMsg');
+  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.className='msg';m.textContent='You\'re signed up. (Demo only, nothing was sent.)';$('news').reset()}
+  else{m.className='msg bad';m.textContent='Enter a valid email address, like name@example.com.'}
+});
+
+// Init
+renderFilters();renderStores();renderMapFloors();renderDeals();
+$('yr').textContent=now.getFullYear();
+</script>
+</body>
+</html>

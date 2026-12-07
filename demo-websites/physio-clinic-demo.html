@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoveWell Physiotherapy Clinic (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#2d2a6e; --indigo-2:#3f3b8f; --peach:#ffb59e; --peach-dark:#f58b6b; --mist:#eef0ff; --ink:#1d1b3a; --soft:#5d5b7d; --line:#dcdcf0; --white:#fff;
+  --head:'Sora','Trebuchet MS',sans-serif; --body:'Karla',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--ink);background:#fff;line-height:1.6;font-size:17px;padding-bottom:68px}
+a{color:inherit}
+button{font-family:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:clamp(2.1rem,8.5vw,3.6rem)}
+h2{font-size:clamp(1.5rem,5.5vw,2.1rem);margin-bottom:.5rem}
+h3{font-size:1.05rem}
+p{color:var(--soft)}
+:focus-visible{outline:3px solid var(--peach-dark);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:14px;border:2px solid transparent;font:700 .98rem var(--body);cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-peach{background:var(--peach);color:var(--indigo)}
+.btn-peach:hover{background:var(--peach-dark)}
+.btn-indigo{background:var(--indigo);color:#fff}
+.btn-line{border-color:#fff;color:#fff}
+.btn-block{width:100%}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:1.1rem;text-decoration:none;color:var(--indigo)}
+.menu-btn{background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 20px;flex-direction:column}
+.links.open{display:flex}
+.links a{padding:14px 0;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line)}
+.links a.btn{margin-top:14px;border:0}
+
+/* Hero */
+.hero{background:var(--indigo);color:#fff;padding:36px 0 48px;overflow:hidden}
+.hero p{color:#cfcdf2}
+.hero-grid{display:grid;gap:24px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#7be0a0}
+.dot.closed{background:var(--peach)}
+.hero .lead{font-size:1.1rem;margin:14px 0 22px;max-width:42ch}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-weight:700;font-size:.92rem;color:#e6e4ff}
+.trust span::before{content:"✓ ";color:var(--peach)}
+.spine{display:flex;justify-content:center}
+.spine svg{width:min(190px,48%)}
+.v{animation:wave 3.2s ease-in-out infinite}
+@keyframes wave{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* Area picker */
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 .95rem var(--body);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.result{background:var(--mist);border-radius:20px;padding:22px}
+.result ul{list-style:none;margin:10px 0 16px}
+.result li{padding:4px 0 4px 24px;position:relative}
+.result li::before{content:"•";position:absolute;left:6px;color:var(--peach-dark);font-weight:700}
+.warn{background:#fff3ee;border:2px solid var(--peach);border-radius:14px;padding:12px 14px;font-size:.92rem;color:#7a3a22;margin-top:14px}
+.warn b{color:#a1371a}
+
+/* Services */
+.grid{display:grid;gap:12px;margin-top:20px}
+.svc{border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px}
+.svc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.svc .price{font:700 1.1rem var(--head);color:var(--indigo);white-space:nowrap}
+.svc .dur{font-weight:700;font-size:.85rem;color:var(--peach-dark)}
+
+/* Stretch */
+.break{background:var(--mist)}
+.timer{background:#fff;border-radius:24px;padding:24px;margin-top:18px;text-align:center;border:2px solid var(--line)}
+.ring{position:relative;width:180px;height:180px;margin:6px auto 14px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font:700 2.6rem var(--head);color:var(--indigo)}
+.step{font-weight:700;font-size:.88rem;color:var(--peach-dark)}
+.timer h3{font-size:1.3rem;margin:4px 0}
+.timer .how{min-height:3.2em;max-width:42ch;margin:0 auto 14px}
+.tbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--indigo)}
+.dots i.done{background:var(--peach-dark)}
+
+/* Booking */
+form.f{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:14px;margin-top:16px}
+form.f label,.lbl{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+input,select,textarea{font:inherit;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+textarea{padding:12px 14px;min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(255,181,158,.55)}
+.two{display:grid;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;gap:10px;min-height:50px;border:2px solid var(--line);border-radius:12px;padding:0 14px;cursor:pointer;font-weight:700}
+.seg input{width:20px;height:20px;min-height:0;accent-color:var(--indigo)}
+.seg label:has(input:checked){border-color:var(--indigo);background:var(--mist)}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:12px;min-height:46px;font-weight:700}
+.check input{width:22px;height:22px;min-height:0;accent-color:var(--indigo)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 .9rem var(--body);color:var(--ink);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.summary{background:var(--mist);border-radius:12px;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.err{color:#b3261e;font-size:.9rem;min-height:1.3em}
+.ok{background:var(--mist);border:2px solid var(--indigo);border-radius:20px;padding:22px;margin-top:16px}
+.ok p{color:var(--ink)}
+.hidden{display:none!important}
+.closed-note{background:#fff3ee;border-radius:12px;padding:12px 14px;color:#7a3a22;font-weight:700}
+
+/* Team/packages/reviews */
+.cards{display:grid;gap:14px;margin-top:20px}
+.card{background:var(--mist);border-radius:20px;padding:20px}
+.person{display:flex;gap:14px;align-items:center}
+.av{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 1.15rem var(--head);flex:none}
+.pk{background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.pk.best{border-color:var(--indigo)}
+.pk .flag{position:absolute;top:-12px;right:16px;background:var(--peach);color:var(--indigo);font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 12px}
+.pk .big{font:700 2rem var(--head);color:var(--indigo);margin:6px 0}
+.stars{color:var(--peach-dark);letter-spacing:2px}
+.who{margin-top:10px;font-weight:700;font-size:.92rem}
+
+/* FAQ */
+.acc{border-top:2px solid var(--line);margin-top:18px}
+.acc-q{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:12px 0;text-align:left;font:700 1.02rem var(--body);color:var(--ink);cursor:pointer;border-bottom:2px solid var(--line)}
+.acc-q i{width:22px;height:22px;position:relative;flex:none}
+.acc-q i::before,.acc-q i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:var(--peach-dark);transform:translate(-50%,-50%);transition:.2s}
+.acc-q i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc-q[aria-expanded="true"] i::after{transform:translate(-50%,-50%)}
+.acc-a{display:none;padding:10px 0 16px;max-width:60ch}
+.acc-q[aria-expanded="true"]+.acc-a{display:block}
+
+.visit{background:var(--indigo);color:#fff}
+.visit h2{color:#fff}.visit p{color:#cfcdf2}
+.vgrid{display:grid;gap:26px}
+.hours{width:100%;border-collapse:collapse;margin-top:10px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.hours td:last-child{text-align:right;font-weight:700}
+.today td{color:var(--peach)}
+footer{background:#161446;color:#aaa8d6;text-align:center;padding:24px 18px;font-size:.88rem}
+.medical{font-size:.85rem;margin-top:14px}
+
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+.bar a{min-height:46px;display:grid;place-items:center;border-radius:12px;text-decoration:none;font-weight:700;font-size:.9rem;background:var(--mist)}
+.bar a.pri{background:var(--peach);color:var(--indigo)}
+
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .bar,.menu-btn{display:none}
+  .links{display:flex;position:static;flex-direction:row;align-items:center;gap:20px;border:0;padding:0;background:none}
+  .links a{border:0;padding:0;font-size:.95rem}
+  .links a.btn{margin:0;padding:0 20px;min-height:42px}
+  .hero-grid{grid-template-columns:1.3fr 1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .vgrid{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.v{opacity:.8}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="MoveWell Physio home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2d2a6e"/><path d="M10 22c0-5 4-4 4-8s-3-4-3-6M18 24c0-4 4-5 4-9s-3-4-3-6" stroke="#ffb59e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      MoveWell
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#find">Find care</a><a href="#services">Services</a><a href="#break">Stretch break</a><a href="#team">Team</a><a href="#faq">FAQ</a>
+      <a href="#book" class="btn btn-peach">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Checking hours…</span></div>
+        <h1>Move better. Hurt less.</h1>
+        <p class="lead">One-to-one physiotherapy for back, neck, joint and sports problems. Clear plans, hands-on care and exercises you can actually do.</p>
+        <div class="cta-row">
+          <a href="#book" class="btn btn-peach">Book an appointment</a>
+          <a href="#break" class="btn btn-line">Try a 3-minute stretch</a>
+        </div>
+        <div class="trust"><span>Licensed physiotherapists</span><span>No referral needed</span><span>Home visits</span></div>
+      </div>
+      <div class="spine" aria-hidden="true" id="spine"></div>
+    </div>
+  </section>
+
+  <section id="find">
+    <div class="wrap">
+      <h2>Where does it hurt?</h2>
+      <p>Pick an area to see what we commonly help with. This is a guide, not a diagnosis.</p>
+      <div class="areas" id="areas" role="group" aria-label="Body area"></div>
+      <div class="result" id="areaRes" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="services" style="background:var(--mist)">
+    <div class="wrap">
+      <h2>Services &amp; prices</h2>
+      <p>Sample prices for this demo. Tap Book on any service to start a booking.</p>
+      <div class="grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <section id="break">
+    <div class="wrap">
+      <h2>Desk stretch break</h2>
+      <p>Five gentle stretches, 30 seconds each. Move slowly and stop if anything hurts.</p>
+      <div class="timer">
+        <div class="step" id="stStep">Ready when you are</div>
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#eef0ff" stroke-width="10"/><circle id="prog" cx="60" cy="60" r="52" fill="none" stroke="#f58b6b" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+          <div class="num" id="stNum" aria-live="off">30</div>
+        </div>
+        <h3 id="stName">Neck side tilt</h3>
+        <p class="how" id="stHow" aria-live="polite">Sit tall. Let your right ear drift toward your right shoulder. Breathe slowly, then switch sides halfway.</p>
+        <div class="tbtns">
+          <button class="btn btn-indigo" id="stGo">Start</button>
+          <button class="btn btn-line" id="stSkip" style="border-color:var(--indigo);color:var(--indigo)">Skip</button>
+          <button class="btn btn-line" id="stReset" style="border-color:var(--line);color:var(--soft)">Restart</button>
+        </div>
+        <div class="dots" id="stDots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="background:var(--mist)">
+    <div class="wrap">
+      <h2>Book an appointment</h2>
+      <p>Choose a service, a date and a time. We'll confirm by phone. This is a demo form. Nothing is sent or saved.</p>
+      <form class="f" id="bf" novalidate>
+        <label>Service<select id="bs"></select></label>
+        <div class="two">
+          <label>Physiotherapist<select id="bt"><option value="Any available">Any available</option><option>Dr. Anita Rao (sports)</option><option>Dr. Kevin Lee (back &amp; spine)</option><option>Dr. Sara Haddad (neuro &amp; elderly)</option></select></label>
+          <label>Date<input type="date" id="bd"></label>
+        </div>
+        <div class="lbl">Visit type
+          <div class="seg"><label><input type="radio" name="vt" value="clinic" checked> At the clinic</label><label><input type="radio" name="vt" value="home"> Home visit (+$25)</label></div>
+        </div>
+        <label class="check"><input type="checkbox" id="first" checked> This is my first visit</label>
+        <div class="lbl">Time<div id="slotBox"></div></div>
+        <div class="two">
+          <label>Full name<input id="bn" autocomplete="name" placeholder="e.g. Rohan Iyer"></label>
+          <label>Phone number<input id="bp" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 555 123 4567"></label>
+        </div>
+        <label>What brings you in? (optional)<textarea id="bnote" placeholder="Where it hurts, how long, anything that makes it worse…"></textarea></label>
+        <div class="summary"><span>Estimated cost</span><span id="est">$0</span></div>
+        <div class="err" id="berr" role="alert"></div>
+        <button class="btn btn-indigo btn-block" type="submit">Request appointment</button>
+      </form>
+      <div class="ok hidden" id="bok" role="status">
+        <h3>Appointment requested</h3>
+        <p id="bokTxt" style="margin-top:6px"></p>
+        <button class="btn btn-indigo" id="bAgain" style="margin-top:14px">Book another</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2>Your physiotherapists</h2>
+      <div class="cards">
+        <div class="card person"><div class="av" style="background:#2d2a6e">AR</div><div><h3>Dr. Anita Rao</h3><p>Sports injuries and return to play</p></div></div>
+        <div class="card person"><div class="av" style="background:#f58b6b">KL</div><div><h3>Dr. Kevin Lee</h3><p>Back, neck and spine care</p></div></div>
+        <div class="card person"><div class="av" style="background:#3f3b8f">SH</div><div><h3>Dr. Sara Haddad</h3><p>Neuro rehab and older adults</p></div></div>
+      </div>
+      <h2 style="margin-top:44px">Session packs</h2>
+      <p>Save when you book a course of follow-up sessions.</p>
+      <div class="cards" style="margin-top:24px">
+        <div class="pk"><h3>Single session</h3><div class="big">$55</div><p>45-minute follow-up. Pay as you go.</p></div>
+        <div class="pk best"><span class="flag">Most popular</span><h3>5-session pack</h3><div class="big">$250</div><p>Save $25. Valid for 3 months.</p></div>
+        <div class="pk"><h3>10-session pack</h3><div class="big">$470</div><p>Save $80. Valid for 6 months.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--mist)">
+    <div class="wrap">
+      <h2>Patient stories</h2>
+      <div class="cards">
+        <div class="card" style="background:#fff"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--ink);margin-top:8px">My back pain had stopped me running for months. Six weeks later I did a 10K.</p><div class="who">Neha P.</div></div>
+        <div class="card" style="background:#fff"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--ink);margin-top:8px">Clear exercises, no jargon, and they adjusted the plan when my knee flared up.</p><div class="who">George T.</div></div>
+        <div class="card" style="background:#fff"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--ink);margin-top:8px">The home visits were a lifesaver for my dad after his hip surgery.</p><div class="who">Samira K.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <div class="acc" id="acc">
+        <div><button class="acc-q" aria-expanded="false">Do I need a doctor's referral?<i aria-hidden="true"></i></button><div class="acc-a"><p>No. You can book directly. If your insurer needs a referral, we'll tell you when you book.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">What happens at the first visit?<i aria-hidden="true"></i></button><div class="acc-a"><p>We talk through your history, check how you move, explain what we find and agree a plan. Most people start treatment the same session.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">What should I wear?<i aria-hidden="true"></i></button><div class="acc-a"><p>Loose, comfortable clothing that lets us see and move the area, such as shorts for a knee or a tank top for a shoulder.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">How many sessions will I need?<i aria-hidden="true"></i></button><div class="acc-a"><p>It depends on the problem. Many people improve in 3 to 6 sessions. We'll give you an honest estimate after your assessment.</p></div></div>
+        <div><button class="acc-q" aria-expanded="false">Do you accept insurance?<i aria-hidden="true"></i></button><div class="acc-a"><p>We work with most major insurers and can give you a receipt to claim. Ask the front desk about direct billing.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap vgrid">
+      <div>
+        <h2>Clinic hours</h2>
+        <table class="hours" id="hours" aria-label="Clinic hours">
+          <tr data-d="1"><td>Monday</td><td>8:00 – 19:00</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>8:00 – 19:00</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>8:00 – 19:00</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>8:00 – 19:00</td></tr>
+          <tr data-d="5"><td>Friday</td><td>8:00 – 17:00</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>9:00 – 14:00</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p>22 Riverside Avenue, Suite 4<br>Springfield</p>
+        <p style="margin-top:12px"><a href="tel:+10000000000"><b style="color:#fff">(000) 000-0000</b></a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p style="margin-top:12px">Step-free access, free parking and a private treatment room for every patient.</p>
+        <div class="warn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff"><b style="color:var(--peach)">Urgent symptoms?</b> Sudden severe pain, chest pain, loss of bladder or bowel control, or new numbness or weakness need urgent medical care. Call emergency services instead of booking online.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> MoveWell Physiotherapy Clinic. Demo website, not a real clinic. Content is general information, not medical advice.</footer>
+
+<div class="bar"><a href="#book" class="pri">Book</a><a href="#break">Stretch</a><a href="tel:+10000000000">Call</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date();
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+/* Menu */
+$('menuBtn').addEventListener('click',()=>{
+  const o=$('links').classList.toggle('open');
+  $('menuBtn').setAttribute('aria-expanded',o);
+  $('menuBtn').setAttribute('aria-label',o?'Close menu':'Open menu');
+});
+$('links').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('links').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}));
+
+/* Hero spine art */
+(function(){
+  let s='<svg viewBox="0 0 120 260" fill="none">',n=13;
+  for(let i=0;i<n;i++){
+    const y=14+i*18,x=60+Math.sin(i/2.1)*13,w=30-Math.abs(i-6)*.6;
+    s+=`<rect class="v" style="animation-delay:${(i*0.18).toFixed(2)}s" x="${(x-w/2).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="13" rx="6" fill="#ffb59e"/>`;
+  }
+  $('spine').innerHTML=s+'</svg>';
+})();
+
+/* Hours: day -> [open, close] */
+const HRS={0:null,1:[8,19],2:[8,19],3:[8,19],4:[8,19],5:[8,17],6:[9,14]};
+const f12=h=>`${((h+11)%12)+1}${h<12?'am':'pm'}`;
+(function(){
+  const d=now.getDay(),h=now.getHours()+now.getMinutes()/60,t=HRS[d];
+  const open=t&&h>=t[0]&&h<t[1];
+  $('dot').classList.toggle('closed',!open);
+  if(open)$('statusTxt').textContent=`Open now until ${f12(t[1])}`;
+  else if(t&&h<t[0])$('statusTxt').textContent=`Closed now. Opens today at ${f12(t[0])}`;
+  else{let k=1;while(!HRS[(d+k)%7])k++;$('statusTxt').textContent=`Closed now. Opens ${k===1?'tomorrow':['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(d+k)%7]} at ${f12(HRS[(d+k)%7][0])}`}
+  const r=document.querySelector(`#hours tr[data-d="${d}"]`);if(r)r.classList.add('today');
+})();
+
+/* Services */
+const SERVICES=[
+ {id:'assess',n:'Initial assessment',dur:60,p:75,d:'Full history, movement check, diagnosis and a treatment plan.'},
+ {id:'follow',n:'Follow-up session',dur:45,p:55,d:'Hands-on treatment and progress of your exercise plan.'},
+ {id:'sports',n:'Sports injury rehab',dur:45,p:65,d:'Strength, mobility and return-to-sport programmes.'},
+ {id:'post',n:'Post-surgery rehab',dur:45,p:65,d:'Safe, staged recovery after joint or spine surgery.'},
+ {id:'posture',n:'Posture & ergonomics',dur:45,p:60,d:'Desk set-up advice and exercises for neck and back strain.'},
+ {id:'kids',n:'Children\'s physiotherapy',dur:45,p:55,d:'Gentle, play-based care for growing bodies.'}
+];
+const money=n=>'$'+n;
+$('svcGrid').innerHTML=SERVICES.map(s=>`<div class="svc"><div class="top"><h3>${s.n}</h3><span class="price">${money(s.p)}</span></div><span class="dur">${s.dur} minutes</span><p>${s.d}</p><div><button class="btn btn-indigo" data-b="${s.id}" style="min-height:44px;padding:0 20px;margin-top:6px">Book</button></div></div>`).join('');
+$('svcGrid').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{$('bs').value=b.dataset.b;est();renderSlots();$('book').scrollIntoView({behavior:'smooth'})});
+SERVICES.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=`${s.n} (${s.dur} min, ${money(s.p)})`;$('bs').appendChild(o)});
+
+/* Area picker */
+const AREAS={
+ 'Neck':{t:['Desk-related stiffness and tension','Whiplash recovery','Pain when turning the head'],s:'posture'},
+ 'Shoulder':{t:['Pain lifting the arm','Stiffness after a break or surgery','Rotator cuff strain'],s:'assess'},
+ 'Back':{t:['Lower back pain and stiffness','Pain after lifting or long sitting','Sciatica-type leg pain'],s:'assess'},
+ 'Hip':{t:['Reduced mobility','Recovery after hip replacement','Pain when walking or climbing stairs'],s:'post'},
+ 'Knee':{t:['Ligament and meniscus injuries','Pain on stairs or squatting','Rehab after knee surgery'],s:'sports'},
+ 'Ankle & foot':{t:['Sprains and instability','Heel pain','Return to running'],s:'sports'},
+ 'Wrist & hand':{t:['Repetitive strain from typing','Pain after a fracture','Reduced grip strength'],s:'follow'}
+};
+let area='Back';
+function renderArea(){
+  $('areas').innerHTML='';
+  Object.keys(AREAS).forEach(a=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=a;b.setAttribute('aria-pressed',a===area);b.onclick=()=>{area=a;renderArea()};$('areas').appendChild(b)});
+  const A=AREAS[area],S=SERVICES.find(x=>x.id===A.s);
+  $('areaRes').innerHTML=`<h3>${area}: what we often help with</h3><ul>${A.t.map(x=>`<li>${x}</li>`).join('')}</ul><p style="color:var(--ink)">A good place to start: <b>${S.n}</b> (${S.dur} min, ${money(S.p)}).</p><button class="btn btn-indigo" id="areaBook" style="margin-top:14px">Book ${S.n.toLowerCase()}</button><div class="warn"><b>When to get urgent care:</b> sudden severe pain, chest pain, loss of bladder or bowel control, or new numbness or weakness.</div>`;
+  $('areaBook').onclick=()=>{$('bs').value=S.id;est();renderSlots();$('book').scrollIntoView({behavior:'smooth'})};
+}
+renderArea();
+
+/* Stretch timer */
+const ST=[
+ ['Neck side tilt','Sit tall. Let your right ear drift toward your right shoulder. Breathe slowly, then switch sides halfway.'],
+ ['Shoulder rolls','Roll both shoulders up, back and down in slow, big circles. Switch direction halfway.'],
+ ['Seated spinal twist','Sit tall, turn gently to one side holding the chair back. Switch sides halfway. Keep your hips facing forward.'],
+ ['Wrist stretch','Extend one arm, palm up, and use the other hand to gently draw the fingers back. Switch hands halfway.'],
+ ['Chest opener','Clasp your hands behind your back, lift them slightly and open your chest. Keep your neck relaxed.']
+];
+const SECS=30,C=2*Math.PI*52;
+let si=0,left=SECS,run=false,iv=null,finished=false;
+$('stDots').innerHTML=ST.map(()=>'<i></i>').join('');
+function stPaint(){
+  if(finished){
+    $('stStep').textContent='Done';$('stName').textContent='Nice work';$('stHow').textContent='Routine complete. Repeat it every hour or two while you work.';
+    $('stNum').textContent='✓';$('prog').style.strokeDashoffset=0;$('stGo').textContent='Go again';
+  }else{
+    $('stStep').textContent=run||left<SECS||si>0?`Stretch ${si+1} of ${ST.length}`:'Ready when you are';
+    $('stName').textContent=ST[si][0];$('stHow').textContent=ST[si][1];
+    $('stNum').textContent=left;$('prog').style.strokeDashoffset=C*(1-left/SECS);
+    $('stGo').textContent=run?'Pause':(left<SECS||si>0?'Resume':'Start');
+  }
+  [...$('stDots').children].forEach((d,i)=>{d.className=finished||i<si?'done':(i===si?'on':'')});
+}
+$('prog').style.strokeDasharray=C;
+function stNext(){
+  clearInterval(iv);
+  if(si>=ST.length-1){run=false;finished=true;stPaint();return}
+  si++;left=SECS;stPaint();if(run)iv=setInterval(tick,1000);
+}
+function tick(){left--;if(left<=0){stNext();return}stPaint()}
+$('stGo').onclick=()=>{
+  if(finished){finished=false;si=0;left=SECS;run=true;stPaint();iv=setInterval(tick,1000);return}
+  run=!run;clearInterval(iv);if(run)iv=setInterval(tick,1000);stPaint();
+};
+$('stSkip').onclick=()=>{if(!finished)stNext()};
+$('stReset').onclick=()=>{clearInterval(iv);run=false;finished=false;si=0;left=SECS;stPaint()};
+stPaint();
+
+/* Booking */
+const bd=$('bd'),today=iso(now);bd.min=today;
+function nextOpen(){const d=new Date(now);for(let i=0;i<7;i++){if(HRS[d.getDay()]&&!(i===0&&now.getHours()>=HRS[d.getDay()][1]-1))return iso(d);d.setDate(d.getDate()+1)}return today}
+bd.value=nextOpen();
+let chosen='';
+const fmtT=h=>`${((h+11)%12)+1}:00 ${h<12?'AM':'PM'}`;
+function renderSlots(){
+  const box=$('slotBox');box.innerHTML='';chosen='';
+  if(!bd.value)return;
+  const d=new Date(bd.value+'T00:00'),t=HRS[d.getDay()];
+  if(!t){box.innerHTML='<div class="closed-note">We are closed on Sundays. Please pick another date.</div>';return}
+  const dur=SERVICES.find(s=>s.id===$('bs').value);
+  const wrap=document.createElement('div');wrap.className='slots';wrap.setAttribute('role','group');wrap.setAttribute('aria-label','Appointment time');
+  for(let h=t[0];h<t[1];h++){
+    const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=fmtT(h);b.setAttribute('aria-pressed','false');
+    let off=false;
+    if(bd.value===today&&h<=now.getHours())off=true;
+    if((d.getDate()+h*3+$('bt').selectedIndex)%5===0)off=true;
+    if(h+((dur&&dur.dur>=60)?1:0)>=t[1]+ (dur&&dur.dur>=60?0:1))off=off||false;
+    b.disabled=off;
+    b.onclick=()=>{wrap.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');chosen=fmtT(h)};
+    wrap.appendChild(b);
+  }
+  box.appendChild(wrap);
+}
+function est(){
+  const s=SERVICES.find(x=>x.id===$('bs').value);
+  let p=s.p;
+  if($('first').checked&&s.id!=='assess')p=p+20;
+  if(document.querySelector('input[name=vt]:checked').value==='home')p+=25;
+  $('est').textContent=money(p);
+  return p;
+}
+$('first').addEventListener('change',()=>{
+  // first visits are best booked as assessments
+  if($('first').checked)$('bs').value='assess';est();
+});
+['bs','bt'].forEach(id=>$(id).addEventListener('change',()=>{est();renderSlots()}));
+document.querySelectorAll('input[name=vt]').forEach(r=>r.addEventListener('change',est));
+bd.addEventListener('change',renderSlots);
+$('bs').value='assess';est();renderSlots();
+$('bf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('bn').value.trim(),p=$('bp').value.trim(),er=$('berr');
+  if(!n)return er.textContent='Enter your full name.';
+  if(p.replace(/\D/g,'').length<7)return er.textContent='Enter a phone number we can call.';
+  if(!bd.value)return er.textContent='Pick a date.';
+  if(!chosen)return er.textContent='Pick an available time.';
+  er.textContent='';
+  const s=SERVICES.find(x=>x.id===$('bs').value);
+  const vt=document.querySelector('input[name=vt]:checked').value==='home'?'home visit':'at the clinic';
+  const nice=new Date(bd.value+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $('bokTxt').textContent=`Thanks, ${n.split(' ')[0]}. We've noted a ${s.n.toLowerCase()} (${vt}) with ${$('bt').value} on ${nice} at ${chosen}. Estimated cost ${$('est').textContent}. We'll call ${p} to confirm.`;
+  $('bf').classList.add('hidden');$('bok').classList.remove('hidden');$('bok').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('bAgain').onclick=()=>{$('bf').reset();$('bs').value='assess';bd.value=nextOpen();est();renderSlots();$('bok').classList.add('hidden');$('bf').classList.remove('hidden')};
+
+/* FAQ */
+const qs=[...document.querySelectorAll('.acc-q')];
+qs.forEach(q=>q.addEventListener('click',()=>{const w=q.getAttribute('aria-expanded')==='true';qs.forEach(x=>x.setAttribute('aria-expanded','false'));q.setAttribute('aria-expanded',String(!w))}));
+
+$('yr').textContent=now.getFullYear();
+</script>
+</body>
+</html>

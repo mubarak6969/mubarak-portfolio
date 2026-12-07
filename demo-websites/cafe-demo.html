@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pistachio &amp; Pour Café (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --esp:#2b1d1f; --esp-soft:#6d5a5c; --milk:#fffdf9; --pist:#d3e6ae; --pist-dark:#8aa84a; --tang:#ff8a3d; --tang-dark:#e06f22; --foam:#f5efe6; --line:#e8dfd2;
+  --head:'Bagel Fat One','Arial Rounded MT Bold',sans-serif; --body:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--esp);background:var(--milk);line-height:1.55;font-size:16px;padding-bottom:68px}
+body.lock{overflow:hidden}
+a{color:inherit}
+button{font-family:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.3rem,10vw,4.2rem)}
+h2{font-size:clamp(1.6rem,6vw,2.3rem);margin-bottom:.4rem}
+h3{font-size:1.1rem}
+p{color:var(--esp-soft)}
+:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:50px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:2px solid transparent;font:600 .98rem var(--body);cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-tang{background:var(--tang);color:#fff}
+.btn-tang:hover{background:var(--tang-dark)}
+.btn-esp{background:var(--esp);color:#fff}
+.btn-line{border-color:var(--esp);color:var(--esp);background:transparent}
+.btn-block{width:100%}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-size:1.25rem;text-decoration:none}
+.logo span{color:var(--pist-dark)}
+.right{display:flex;align-items:center}
+.menu-btn{background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:2.5px;background:var(--esp);border-radius:2px;transition:.2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--milk);border-bottom:1px solid var(--line);padding:6px 20px 20px;flex-direction:column}
+.links.open{display:flex}
+.links a{padding:14px 0;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
+.bag-btn{position:relative;background:var(--esp);color:#fff;border:0;border-radius:999px;min-height:42px;padding:0 16px;font:600 .9rem var(--body);cursor:pointer;margin-right:4px}
+.bag-btn b{background:var(--tang);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:.8rem}
+
+/* Hero */
+.hero{background:var(--pist);padding:36px 0 48px;overflow:hidden}
+.hero-grid{display:grid;gap:20px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.88rem;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#2f9e44}
+.dot.closed{background:#d9480f}
+.hero p.lead{font-size:1.08rem;margin:14px 0 22px;max-width:38ch;color:#4b4d33}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.cup-box{display:flex;justify-content:center}
+.cup-box svg{width:min(250px,68%)}
+.steam path{stroke-dasharray:60;stroke-dashoffset:60;animation:steam 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:1}100%{stroke-dashoffset:-60;opacity:0}}
+
+/* Special */
+.special{background:var(--esp);color:#fff;border-radius:22px;padding:22px;display:grid;gap:10px;margin-top:-26px;position:relative}
+.special p{color:#d9c9c4}
+.special .tag{display:inline-block;background:var(--tang);color:#fff;font-weight:600;font-size:.8rem;border-radius:999px;padding:3px 12px;width:max-content}
+.special .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#fff;font:600 .92rem var(--body);color:var(--esp);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--esp);border-color:var(--esp);color:#fff}
+.diet{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.diet label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.diet input{width:20px;height:20px;accent-color:var(--pist-dark)}
+.items{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 14px 16px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-weight:600}
+.item .t span{font-size:.88rem;color:var(--esp-soft)}
+.pr{font-weight:600;white-space:nowrap}
+.add{min-width:46px;min-height:46px;border-radius:50%;border:0;background:var(--tang);color:#fff;font:500 1.5rem/1 var(--body);cursor:pointer}
+.add:active{transform:scale(.92)}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.b-v{background:#dff3c9;color:#3d6b12}.b-g{background:#fde7bf;color:#8a5a00}
+.none{background:var(--foam);padding:26px;text-align:center;border-radius:16px}
+
+/* Loyalty */
+.loyal{background:var(--foam)}
+.card{background:#fff;border:2px dashed var(--tang);border-radius:22px;padding:22px;margin-top:18px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:1.5rem;color:transparent;background:var(--milk)}
+.stamp.on{border:2px solid var(--tang);background:#fff1e6;color:inherit}
+.stamp.free{border-color:var(--pist-dark);background:var(--pist)}
+.lmsg{font-weight:600;min-height:1.5em}
+
+/* Reserve */
+form.f{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:14px;margin-top:16px}
+form.f label,.lbl{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+input,select,textarea{font:inherit;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--milk);color:var(--esp);width:100%}
+textarea{padding:12px 14px;min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tang);box-shadow:0 0 0 3px rgba(255,138,61,.25)}
+.two{display:grid;gap:14px}
+.step{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;width:max-content;background:var(--milk)}
+.step button{width:46px;height:46px;border:0;background:none;font-size:1.3rem;cursor:pointer}
+.step span{min-width:44px;text-align:center;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--milk);font:500 .9rem var(--body);color:var(--esp);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--esp);border-color:var(--esp);color:#fff}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:#b3261e;font-size:.88rem;min-height:1.3em}
+.ok{background:var(--pist);border-radius:20px;padding:22px;margin-top:16px}
+.ok p{color:var(--esp)}
+.hidden{display:none!important}
+
+/* Visit */
+.visit{background:var(--esp);color:#fff}
+.visit h2{color:#fff}.visit p{color:#d9c9c4}
+.vgrid{display:grid;gap:26px}
+.hours{width:100%;border-collapse:collapse;margin-top:10px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.hours td:last-child{text-align:right;font-weight:600}
+.today td{color:var(--pist)}
+footer{background:#1d1214;color:#b9a8a4;text-align:center;padding:24px 18px;font-size:.88rem}
+
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;background:var(--milk);border-top:1px solid var(--line)}
+.bar a,.bar button{min-height:46px;display:grid;place-items:center;border-radius:12px;text-decoration:none;font:600 .9rem var(--body);background:var(--foam);border:0;color:var(--esp);cursor:pointer}
+.bar .pri{background:var(--tang);color:#fff}
+
+/* Sheet */
+.overlay{position:fixed;inset:0;background:rgba(43,29,31,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--milk);width:100%;max-width:500px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:22px 18px 26px;position:relative;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--esp)}
+.sheet h2{font-size:1.4rem;margin-right:40px}
+.sl{font-weight:600;font-size:.9rem;margin:16px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font:500 .92rem var(--body);cursor:pointer;color:var(--esp)}
+.opt[aria-pressed="true"]{background:var(--esp);border-color:var(--esp);color:#fff}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:#fff}
+.qty button{width:42px;height:42px;border:0;background:none;font-size:1.2rem;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+.ci{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci small{display:block;color:var(--esp-soft)}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .tot{font-weight:600;font-size:1.15rem;border-top:2px solid var(--esp);margin-top:6px;padding-top:10px}
+.rm{background:none;border:0;text-decoration:underline;color:var(--esp-soft);cursor:pointer;font-size:.82rem;padding:4px 0}
+.toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(20px);background:var(--esp);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .bar,.menu-btn{display:none}
+  .links{display:flex;position:static;flex-direction:row;gap:24px;border:0;padding:0;background:none}
+  .links a{border:0;padding:0}
+  .hero-grid{grid-template-columns:1.2fr 1fr}
+  .items{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}
+  .vgrid{grid-template-columns:1fr 1fr;align-items:start}
+  .overlay{align-items:center}.sheet{border-radius:22px}
+  .toast{bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.steam path{stroke-dashoffset:0;opacity:.6}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Pistachio and Pour home">Pistachio<span>&amp;</span>Pour</a>
+    <div class="right">
+      <nav class="links" id="links">
+        <a href="#menu">Menu</a><a href="#rewards">Rewards</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a>
+      </nav>
+      <button class="bag-btn" id="bagTop" aria-label="Open order">Order<b id="cBadge">0</b></button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Checking hours…</span></div>
+        <h1>Good coffee. Slow mornings.</h1>
+        <p class="lead">Freshly roasted beans, warm pastries and a corner table with your name on it. Order ahead and skip the line.</p>
+        <div class="cta-row">
+          <a href="#menu" class="btn btn-tang">Order pickup</a>
+          <a href="#reserve" class="btn btn-line">Reserve a table</a>
+        </div>
+      </div>
+      <div class="cup-box" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none">
+          <g class="steam" stroke="#2b1d1f" stroke-width="5" stroke-linecap="round" opacity=".55">
+            <path d="M75 70 C65 55 85 48 75 30"/><path d="M100 70 C90 52 110 46 100 24"/><path d="M125 70 C115 55 135 48 125 30"/>
+          </g>
+          <path d="M45 82h110v36a55 55 0 0 1-110 0z" fill="#fff" stroke="#2b1d1f" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M155 94h12a16 16 0 0 1 0 32h-16" stroke="#2b1d1f" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="100" cy="86" rx="48" ry="7" fill="#8a5a3c"/>
+          <path d="M92 86c4-5 12-5 16 0-4 3-12 3-16 0z" fill="#f5efe6"/>
+          <ellipse cx="100" cy="178" rx="70" ry="9" fill="#2b1d1f" opacity=".12"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="special" id="special"></div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>Menu</h2>
+      <p>Tap + to add to your pickup order. Prices are sample figures.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
+      <div class="diet">
+        <label><input type="checkbox" id="fVegan"> Vegan only</label>
+        <label><input type="checkbox" id="fGf"> Gluten-free only</label>
+      </div>
+      <div class="items" id="items"></div>
+    </div>
+  </section>
+
+  <section id="rewards" class="loyal">
+    <div class="wrap">
+      <h2>Coffee club</h2>
+      <p>Collect 8 stamps and your next drink is free. Try the demo card below.</p>
+      <div class="card">
+        <div class="stamps" id="stamps"></div>
+        <div class="lmsg" id="lmsg" role="status"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-esp" id="stampBtn">Add a stamp (demo)</button>
+          <button class="btn btn-line" id="resetBtn">Reset card</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="wrap">
+      <h2>Reserve a table</h2>
+      <p>Tables for groups up to 8. This is a demo form. Nothing is sent or saved.</p>
+      <form class="f" id="rf" novalidate>
+        <div class="two">
+          <label>Your name<input id="rn" autocomplete="name" placeholder="e.g. Sam Rivera"></label>
+          <label>Phone number<input id="rp" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 555 123 4567"></label>
+        </div>
+        <div class="two">
+          <div class="lbl">Guests
+            <div class="step"><button type="button" id="gm" aria-label="Fewer guests">−</button><span id="gv">2</span><button type="button" id="gp" aria-label="More guests">+</button></div>
+          </div>
+          <label>Date<input id="rd" type="date"></label>
+        </div>
+        <div class="lbl">Time<div class="slots" id="slots" role="group" aria-label="Reservation time"></div></div>
+        <label>Notes (optional)<textarea id="rnote" placeholder="High chair, window seat, birthday…"></textarea></label>
+        <div class="err" id="rerr" role="alert"></div>
+        <button class="btn btn-tang" type="submit">Request table</button>
+      </form>
+      <div class="ok hidden" id="rok" role="status">
+        <h3>Table requested</h3>
+        <p id="rokTxt" style="margin-top:6px"></p>
+        <button class="btn btn-esp" id="rAgain" style="margin-top:14px">Book another</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap vgrid">
+      <div>
+        <h2>Opening hours</h2>
+        <table class="hours" id="hours" aria-label="Opening hours">
+          <tr data-d="1"><td>Monday</td><td>7:30 – 18:00</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>7:30 – 18:00</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>7:30 – 18:00</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>7:30 – 18:00</td></tr>
+          <tr data-d="5"><td>Friday</td><td>7:30 – 19:00</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>8:00 – 19:00</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>8:00 – 17:00</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p>9 Bean Lane, Springfield<br>Next to the old library</p>
+        <p style="margin-top:12px"><a href="tel:+10000000000"><b style="color:#fff">(000) 000-0000</b></a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p style="margin-top:12px">Free Wi-Fi. Dogs welcome on the patio. Oat and almond milk at no extra charge on Mondays.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Pistachio &amp; Pour Café. Demo website, not a real café. No orders or data are processed.</footer>
+
+<div class="bar">
+  <a href="#menu">Menu</a><a href="#reserve">Reserve</a><button class="pri" id="bBag">Order</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="overlay" id="overlay" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date();
+const money=n=>'$'+n.toFixed(2);
+
+/* Menu toggle */
+$('menuBtn').addEventListener('click',()=>{
+  const o=$('links').classList.toggle('open');
+  $('menuBtn').setAttribute('aria-expanded',o);
+  $('menuBtn').setAttribute('aria-label',o?'Close menu':'Open menu');
+});
+$('links').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('links').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}));
+
+/* Open now */
+const HRS={0:[8,17],1:[7.5,18],2:[7.5,18],3:[7.5,18],4:[7.5,18],5:[7.5,19],6:[8,19]};
+(function(){
+  const [o,c]=HRS[now.getDay()];const h=now.getHours()+now.getMinutes()/60;
+  const f=x=>{const H=Math.floor(x),M=x%1?'30':'00';return `${((H+11)%12)+1}:${M}${H<12?'am':'pm'}`};
+  const open=h>=o&&h<c;
+  $('dot').classList.toggle('closed',!open);
+  $('statusTxt').textContent=open?`Open now until ${f(c)}`:`Closed now. Opens ${h<o?'today':'tomorrow'} at ${f(h<o?o:HRS[(now.getDay()+1)%7][0])}`;
+  const r=document.querySelector(`#hours tr[data-d="${now.getDay()}"]`);if(r)r.classList.add('today');
+})();
+
+/* Data */
+const MENU=[
+ {id:1,n:'Espresso',c:'Coffee',p:3,d:'Double shot, rich crema',drink:1},
+ {id:2,n:'Americano',c:'Coffee',p:3.5,d:'Espresso with hot water',drink:1},
+ {id:3,n:'Flat White',c:'Coffee',p:4.5,d:'Velvety microfoam',drink:1},
+ {id:4,n:'Cappuccino',c:'Coffee',p:4.5,d:'Equal parts espresso, milk, foam',drink:1},
+ {id:5,n:'Mocha',c:'Coffee',p:5,d:'Dark chocolate and espresso',drink:1},
+ {id:6,n:'Cold Brew',c:'Coffee',p:4.5,d:'Steeped 18 hours, served over ice',drink:1,vegan:1},
+ {id:7,n:'Masala Chai',c:'Tea & Cold',p:4,d:'Spiced black tea with milk',drink:1},
+ {id:8,n:'Matcha Latte',c:'Tea & Cold',p:5,d:'Ceremonial grade matcha',drink:1},
+ {id:9,n:'Iced Lemon Tea',c:'Tea & Cold',p:4,d:'Fresh lemon, mint, honey-free',drink:1,vegan:1,gf:1},
+ {id:10,n:'Berry Smoothie',c:'Tea & Cold',p:6,d:'Mixed berries, banana, oat milk',drink:1,vegan:1,gf:1},
+ {id:11,n:'Avocado Toast',c:'Bites',p:9,d:'Sourdough, lime, chilli flakes',vegan:1},
+ {id:12,n:'Egg & Cheese Croissant',c:'Bites',p:7,d:'Buttery croissant, scrambled egg'},
+ {id:13,n:'Paneer Wrap',c:'Bites',p:8,d:'Grilled paneer, mint chutney, slaw'},
+ {id:14,n:'Grilled Cheese',c:'Bites',p:7.5,d:'Cheddar and mozzarella on sourdough'},
+ {id:15,n:'Blueberry Muffin',c:'Sweets',p:3.5,d:'Baked fresh every morning'},
+ {id:16,n:'Fudge Brownie',c:'Sweets',p:4,d:'Dense, gooey, flourless',gf:1},
+ {id:17,n:'Cheesecake Slice',c:'Sweets',p:6,d:'Baked vanilla, berry compote'},
+ {id:18,n:'Oat Cookie',c:'Sweets',p:3,d:'Chewy, dairy-free',vegan:1}
+];
+const CATS=['Coffee','Tea & Cold','Bites','Sweets'];
+const SPECIALS=[['Sunday brunch','Avocado toast + any coffee',11],['Monday boost','Cold brew + oat cookie',6.5],['Tuesday treat','Cappuccino + muffin',7],['Wednesday warm-up','Masala chai + grilled cheese',10],['Thursday sweet','Mocha + brownie',8],['Friday fuel','Flat white + egg croissant',10.5],['Saturday slow','Matcha latte + cheesecake',10]];
+const sp=SPECIALS[now.getDay()];
+$('special').innerHTML=`<span class="tag">Today's special</span><h3>${sp[0]}</h3><div class="row"><p>${sp[1]}</p><b style="font-size:1.3rem;color:var(--pist)">${money(sp[2])}</b></div>`;
+
+let cat='Coffee';
+function renderTabs(){
+  $('tabs').innerHTML='';
+  CATS.forEach(c=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=c;b.setAttribute('aria-selected',c===cat);b.onclick=()=>{cat=c;renderTabs();renderItems()};$('tabs').appendChild(b)});
+}
+function renderItems(){
+  const v=$('fVegan').checked,g=$('fGf').checked;
+  const list=MENU.filter(m=>m.c===cat&&(!v||m.vegan)&&(!g||m.gf));
+  const box=$('items');box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="none">Nothing matches those filters in this category. Try another tab.</div>';return}
+  list.forEach(m=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<div class="t"><b>${m.n}${m.vegan?'<span class="badge b-v">Vegan</span>':''}${m.gf?'<span class="badge b-g">GF</span>':''}</b><span>${m.d}</span></div><div class="pr">${money(m.p)}</div>`;
+    const b=document.createElement('button');b.className='add';b.textContent='+';b.setAttribute('aria-label','Add '+m.n);
+    b.onclick=()=>m.drink?openDrink(m):addItem(m,'','');
+    d.appendChild(b);box.appendChild(d);
+  });
+}
+['fVegan','fGf'].forEach(id=>$(id).addEventListener('change',renderItems));
+renderTabs();renderItems();
+
+/* Cart */
+let cart=[];
+const SZ={S:0,M:.5,L:1},MK={Regular:0,Oat:.6,Almond:.6};
+const price=i=>{const m=MENU.find(x=>x.id===i.id);return m.p+(i.size?SZ[i.size]+MK[i.milk]:0)};
+function updBadge(){$('cBadge').textContent=cart.reduce((s,i)=>s+i.qty,0)}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1600)}
+function addItem(m,size,milk,qty=1){
+  const ex=cart.find(i=>i.id===m.id&&i.size===size&&i.milk===milk);
+  ex?ex.qty=Math.min(9,ex.qty+qty):cart.push({id:m.id,size,milk,qty});
+  updBadge();toast(m.n+' added');
+}
+
+/* Sheet helpers */
+let lastF=null;
+function openSheet(html){
+  lastF=document.activeElement;
+  $('sheet').innerHTML='<button class="close" id="xBtn" aria-label="Close">×</button>'+html;
+  $('overlay').classList.add('open');$('overlay').setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  $('xBtn').onclick=closeSheet;$('sheet').scrollTop=0;$('xBtn').focus();
+}
+function closeSheet(){$('overlay').classList.remove('open');$('overlay').setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastF)lastF.focus()}
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('overlay').classList.contains('open'))closeSheet()});
+
+function openDrink(m){
+  let size='M',milk='Regular',qty=1;
+  openSheet(`<h2>${m.n}</h2><p>${m.d}</p>
+  <div class="sl">Size</div><div class="opts" id="oS"></div>
+  <div class="sl">Milk</div><div class="opts" id="oM"></div>
+  <div class="sl">Quantity</div><div class="qty"><button id="q1" aria-label="Decrease">−</button><span id="qv">1</span><button id="q2" aria-label="Increase">+</button></div>
+  <button class="btn btn-tang btn-block" id="addB" style="margin-top:22px"></button>`);
+  const paint=()=>{
+    $('oS').innerHTML='';Object.keys(SZ).forEach(s=>{const b=document.createElement('button');b.className='opt';b.textContent=s+(SZ[s]?` (+${money(SZ[s])})`:'');b.setAttribute('aria-pressed',s===size);b.onclick=()=>{size=s;paint()};$('oS').appendChild(b)});
+    $('oM').innerHTML='';Object.keys(MK).forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=k+(MK[k]?` (+${money(MK[k])})`:'');b.setAttribute('aria-pressed',k===milk);b.onclick=()=>{milk=k;paint()};$('oM').appendChild(b)});
+    $('qv').textContent=qty;$('addB').textContent=`Add to order · ${money((m.p+SZ[size]+MK[milk])*qty)}`;
+  };
+  paint();
+  $('q1').onclick=()=>{qty=Math.max(1,qty-1);paint()};$('q2').onclick=()=>{qty=Math.min(9,qty+1);paint()};
+  $('addB').onclick=()=>{addItem(m,size,milk,qty);closeSheet()};
+}
+
+/* Order sheet */
+function openOrder(){
+  if(!cart.length){
+    openSheet(`<h2>Your order</h2><div class="none" style="margin-top:16px">Nothing here yet. Pick a drink or a bite from the menu.</div><button class="btn btn-esp btn-block" id="go" style="margin-top:16px">Browse the menu</button>`);
+    $('go').onclick=()=>{closeSheet();$('menu').scrollIntoView({behavior:'smooth'})};return;
+  }
+  const rows=cart.map((i,k)=>{
+    const m=MENU.find(x=>x.id===i.id);
+    return `<div class="ci"><div><b>${m.n}</b><small>${i.size?`${i.size} · ${i.milk} milk`:'Food item'}</small><div class="qty" style="margin-top:6px"><button data-k="${k}" data-a="m" aria-label="Decrease ${m.n}">−</button><span>${i.qty}</span><button data-k="${k}" data-a="p" aria-label="Increase ${m.n}">+</button></div></div><div style="text-align:right"><b>${money(price(i)*i.qty)}</b><br><button class="rm" data-k="${k}" data-a="r">Remove</button></div></div>`;
+  }).join('');
+  const sub=cart.reduce((s,i)=>s+price(i)*i.qty,0),tax=sub*.08;
+  openSheet(`<h2>Your order</h2>${rows}
+  <div class="sum" style="margin:14px 0"><div><span>Subtotal</span><span>${money(sub)}</span></div><div><span>Tax (8%)</span><span>${money(tax)}</span></div><div class="tot"><span>Total</span><span>${money(sub+tax)}</span></div></div>
+  <form class="f" id="of" novalidate style="border:0;padding:0;margin:0">
+    <label>Name for the order<input id="on" autocomplete="name"></label>
+    <label>Phone number<input id="op" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label>Pickup time<select id="ot"></select></label>
+    <div class="err" id="oerr" role="alert"></div>
+    <button class="btn btn-tang btn-block" type="submit">Place pickup order</button>
+  </form>`);
+  const sel=$('ot');sel.innerHTML='<option value="ASAP">As soon as possible (about 15 min)</option>';
+  const base=new Date(now.getTime()+30*6e4);base.setMinutes(Math.ceil(base.getMinutes()/15)*15,0,0);
+  for(let i=0;i<8;i++){const t=new Date(base.getTime()+i*15*6e4);const s=t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});const o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o)}
+  $('sheet').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,a=b.dataset.a;
+    if(a==='p')cart[k].qty=Math.min(9,cart[k].qty+1);if(a==='m')cart[k].qty=Math.max(1,cart[k].qty-1);if(a==='r')cart.splice(k,1);
+    updBadge();openOrder();
+  });
+  $('of').onsubmit=e=>{
+    e.preventDefault();
+    const n=$('on').value.trim(),p=$('op').value.trim();
+    if(!n)return $('oerr').textContent='Enter a name for the order.';
+    if(p.replace(/\D/g,'').length<7)return $('oerr').textContent='Enter a phone number we can call.';
+    const no='PP-'+Math.floor(100+Math.random()*900),when=$('ot').value==='ASAP'?'in about 15 minutes':'at '+$('ot').value,tot=money(sub+tax);
+    openSheet(`<div style="text-align:center;padding:12px 4px"><div style="font-size:3rem">☕</div><h2 style="margin:6px 0">Order placed</h2><p>Thanks, ${n.split(' ')[0]}. Order <b>${no}</b> (${tot}) will be ready ${when}. Pay at the counter. This is a demo, so nothing was sent.</p><button class="btn btn-esp btn-block" id="fin" style="margin-top:18px">Done</button></div>`);
+    cart=[];updBadge();$('fin').onclick=closeSheet;
+  };
+}
+$('bagTop').onclick=openOrder;$('bBag').onclick=openOrder;
+
+/* Loyalty */
+let stamps=3;
+function renderStamps(){
+  $('stamps').innerHTML='';
+  for(let i=0;i<8;i++){const s=document.createElement('div');s.className='stamp'+(i<stamps?' on':'')+(i===7?' free':'');s.textContent=i===7?'🎁':'☕';if(i===7&&stamps<8)s.style.color='inherit';s.setAttribute('aria-label',i<stamps?'Stamped':'Empty');$('stamps').appendChild(s)}
+  $('lmsg').textContent=stamps>=8?'Card full! Your next drink is free. (Demo)':`${stamps} of 8 stamps. ${8-stamps} more for a free drink.`;
+}
+$('stampBtn').onclick=()=>{if(stamps>=8)stamps=0;stamps++;renderStamps()};
+$('resetBtn').onclick=()=>{stamps=0;renderStamps()};
+renderStamps();
+
+/* Reservation */
+let guests=2,chosen='';
+const rd=$('rd');const isoToday=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);rd.min=isoToday;rd.value=isoToday;
+const T=[9,10,11,12,13,14,15,16,17];const fmt=h=>`${((h+11)%12)+1}:00 ${h<12?'AM':'PM'}`;
+function renderSlots(){
+  const box=$('slots');box.innerHTML='';chosen='';
+  const d=new Date(rd.value+'T00:00');
+  T.forEach((h,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=fmt(h);b.setAttribute('aria-pressed','false');
+    let off=false;
+    if(rd.value===isoToday&&h<=now.getHours())off=true;
+    if(d.getDay()===0&&h>=17)off=true;
+    if((d.getDate()+i*2+guests)%6===0)off=true;
+    b.disabled=off;
+    b.onclick=()=>{box.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');chosen=fmt(h)};
+    box.appendChild(b);
+  });
+}
+rd.addEventListener('change',renderSlots);
+$('gm').onclick=()=>{guests=Math.max(1,guests-1);$('gv').textContent=guests;renderSlots()};
+$('gp').onclick=()=>{guests=Math.min(8,guests+1);$('gv').textContent=guests;renderSlots()};
+renderSlots();
+$('rf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('rn').value.trim(),p=$('rp').value.trim(),er=$('rerr');
+  if(!n)return er.textContent='Enter your name.';
+  if(p.replace(/\D/g,'').length<7)return er.textContent='Enter a phone number we can call.';
+  if(!rd.value)return er.textContent='Pick a date.';
+  if(!chosen)return er.textContent='Pick an available time.';
+  er.textContent='';
+  const nice=new Date(rd.value+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $('rokTxt').textContent=`Thanks, ${n.split(' ')[0]}. We've noted a table for ${guests} on ${nice} at ${chosen}. We'll text ${p} to confirm.`;
+  $('rf').classList.add('hidden');$('rok').classList.remove('hidden');$('rok').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('rAgain').onclick=()=>{$('rf').reset();rd.value=isoToday;guests=2;$('gv').textContent=2;renderSlots();$('rok').classList.add('hidden');$('rf').classList.remove('hidden')};
+
+$('yr').textContent=now.getFullYear();
+</script>
+</body>
+</html>

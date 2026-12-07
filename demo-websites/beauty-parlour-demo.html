@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Rose Beauty Parlour (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3b1f3a; --plum-soft:#6b5069; --blush:#f9e4e1; --ivory:#fffaf5;
+  --gold:#b98a45; --rose:#d9667a; --line:#ecd9d3;
+  --head:'DM Serif Display',Georgia,serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--plum);background:var(--ivory);line-height:1.6;font-size:16px;padding-bottom:70px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,4rem)}
+h2{font-size:clamp(1.8rem,6vw,2.5rem);margin-bottom:.5rem}
+h3{font-size:1.25rem}
+p{color:var(--plum-soft)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:700 .98rem var(--body);cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--plum);color:#fff}
+.btn-main:hover{background:#2a152a}
+.btn-line{border-color:var(--plum);color:var(--plum);background:transparent}
+.btn-gold{background:var(--gold);color:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,245,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-size:1.4rem;text-decoration:none}
+.logo i{color:var(--rose);font-style:normal}
+.menu-btn{background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--plum);transition:.2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--ivory);border-bottom:1px solid var(--line);padding:6px 20px 20px;flex-direction:column}
+.links.open{display:flex}
+.links a{padding:14px 0;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
+.links a.btn{margin-top:14px;border:0;color:#fff}
+
+/* Hero */
+.hero{background:var(--blush);padding:44px 0 60px;position:relative;overflow:hidden}
+.hero-grid{display:grid;gap:30px}
+.hero p.lead{font-size:1.1rem;margin:16px 0 26px;max-width:44ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(280px,75%)}
+.offer-pill{display:inline-block;background:var(--plum);color:#fff;border-radius:999px;padding:6px 16px;font-size:.88rem;margin-bottom:16px}
+.sway{animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+/* Services */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:20px 0 6px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:500 .95rem var(--body);color:var(--plum);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.svc{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.svc .info{flex:1}
+.svc .info b{display:block;font-weight:700}
+.svc .info span{font-size:.88rem;color:var(--plum-soft)}
+.svc .price{font-weight:700;color:var(--gold);white-space:nowrap}
+.add{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--plum);background:transparent;font:500 1.4rem/1 var(--body);color:var(--plum);cursor:pointer}
+.add[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+
+/* Packages */
+.pk{background:var(--plum);color:#fff}
+.pk h2{color:#fff}
+.pk p{color:#d9c3d6}
+.cards{display:grid;gap:14px;margin-top:22px}
+.pkg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:22px}
+.pkg h3{color:#fff}
+.pkg .pp{font-family:var(--head);font-size:1.8rem;color:#f0cf9c;margin:8px 0}
+.pkg ul{list-style:none;margin-bottom:16px}
+.pkg li{padding:3px 0;color:#e8d6e5}
+.pkg li::before{content:"✦ ";color:var(--gold)}
+
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.tile{aspect-ratio:1;border-radius:18px;display:flex;align-items:flex-end;padding:14px;color:#fff;font:400 1.1rem var(--head)}
+.t1{background:linear-gradient(160deg,#e59aa8,#b05a78)}
+.t2{background:linear-gradient(160deg,#d9b27c,#9c6f33)}
+.t3{background:linear-gradient(160deg,#8f6b9e,#4a2d52)}
+.t4{background:linear-gradient(160deg,#f3b9a8,#d9667a)}
+
+/* Booking */
+.book{background:var(--blush)}
+.book-grid{display:grid;gap:26px}
+form{background:#fff;border-radius:22px;padding:22px;display:grid;gap:16px;box-shadow:0 12px 30px rgba(59,31,58,.08)}
+label,.lbl{font-weight:700;font-size:.9rem;display:grid;gap:6px}
+input,select{font:inherit;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--ivory);color:var(--plum);width:100%}
+input:focus,select:focus{border-color:var(--rose);outline:none;box-shadow:0 0 0 3px rgba(217,102,122,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+.chip{background:var(--blush);border-radius:999px;padding:6px 8px 6px 14px;font-size:.88rem;display:flex;align-items:center;gap:6px}
+.chip button{border:0;background:var(--plum);color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;line-height:1}
+.empty{color:var(--plum-soft);font-size:.9rem;font-weight:400}
+.total{display:flex;justify-content:space-between;font-weight:700;padding:12px 14px;background:var(--ivory);border-radius:12px;border:1.5px dashed var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--ivory);font:500 .9rem var(--body);color:var(--plum);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:#b3261e;font-size:.88rem;min-height:1.2em}
+.ok{background:#fff;border:2px solid var(--gold);border-radius:20px;padding:22px}
+.ok h3{margin-bottom:6px}
+.ok p{color:var(--plum)}
+.hidden{display:none!important}
+
+/* Reviews / hours */
+.card{background:var(--blush);border-radius:18px;padding:20px}
+.stars{color:var(--gold);letter-spacing:2px}
+.who{margin-top:10px;font-weight:700;font-size:.92rem}
+.hours{width:100%;border-collapse:collapse;margin-top:14px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.today td{color:var(--rose)}
+.info-grid{display:grid;gap:28px}
+footer{background:var(--plum);color:#d9c3d6;padding:30px 0;text-align:center;font-size:.9rem}
+
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:10px;padding:10px 14px;background:var(--ivory);border-top:1px solid var(--line)}
+.bar .btn{flex:1;min-height:46px;padding:0 10px}
+
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .bar,.menu-btn{display:none}
+  .links{display:flex;position:static;flex-direction:row;align-items:center;gap:22px;border:0;padding:0;background:none}
+  .links a{border:0;padding:0}
+  .links a.btn{margin:0;padding:0 22px;min-height:42px}
+  .hero-grid{grid-template-columns:1.2fr 1fr;align-items:center}
+  .book-grid,.info-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Velvet Rose home">Velvet <i>Rose</i></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a href="#book" class="btn btn-main">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="offer-pill">First visit: 15% off any service</span>
+        <h1>Look good. Feel even better.</h1>
+        <p class="lead">Hair, skin, nails and bridal styling by trained artists in a calm, clean salon. Walk in or book online.</p>
+        <div class="cta-row">
+          <a href="#book" class="btn btn-main">Book an appointment</a>
+          <a href="#services" class="btn btn-line">See services &amp; prices</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 220" fill="none">
+          <circle cx="100" cy="110" r="92" fill="#fff" opacity=".6"/>
+          <g class="sway">
+            <path d="M100 200V110" stroke="#6b5069" stroke-width="4" stroke-linecap="round"/>
+            <path d="M100 112c-34-6-48-34-36-60 14 6 30 6 36 30 6-24 22-24 36-30 12 26-2 54-36 60z" fill="#d9667a"/>
+            <path d="M100 82c-4-14-2-30 0-40 2 10 4 26 0 40z" fill="#b94661"/>
+            <path d="M100 160c-22-2-34-14-38-30 18 0 32 6 38 20zM100 170c20-2 32-12 38-28-18-2-32 4-38 18z" fill="#b98a45"/>
+          </g>
+          <circle cx="40" cy="48" r="4" fill="#b98a45"/><circle cx="164" cy="64" r="3" fill="#d9667a"/><circle cx="152" cy="168" r="5" fill="#b98a45" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services &amp; prices</h2>
+      <p>Tap + to add services to your booking. Prices are sample figures for this demo.</p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div id="svcList"></div>
+    </div>
+  </section>
+
+  <section id="packages" class="pk">
+    <div class="wrap">
+      <h2>Packages</h2>
+      <p>Save when you book services together.</p>
+      <div class="cards">
+        <div class="pkg"><h3>Glow Up</h3><div class="pp">$75</div><ul><li>Haircut &amp; blow-dry</li><li>Express facial</li><li>Eyebrow threading</li></ul><button class="btn btn-gold pkgBtn" data-pk="Glow Up|75">Choose Glow Up</button></div>
+        <div class="pkg"><h3>Mani + Pedi</h3><div class="pp">$55</div><ul><li>Gel manicure</li><li>Classic pedicure</li><li>Hand &amp; foot massage</li></ul><button class="btn btn-gold pkgBtn" data-pk="Mani + Pedi|55">Choose Mani + Pedi</button></div>
+        <div class="pkg"><h3>Bridal Day</h3><div class="pp">$320</div><ul><li>Bridal makeup &amp; hair</li><li>Mehendi or nail art</li><li>Trial session included</li></ul><button class="btn btn-gold pkgBtn" data-pk="Bridal Day|320">Choose Bridal Day</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Our work</h2>
+      <p>Sample style tiles. Replace with your own photos.</p>
+      <div class="gal">
+        <div class="tile t1">Soft waves</div>
+        <div class="tile t2">Gold nails</div>
+        <div class="tile t3">Evening makeup</div>
+        <div class="tile t4">Glow facial</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap book-grid">
+      <div>
+        <h2>Book your appointment</h2>
+        <p>Choose services, a date and a time. We'll confirm by phone or message.</p>
+        <p style="margin-top:12px">This is a demo form. Nothing is sent or saved.</p>
+      </div>
+      <div>
+        <form id="bookForm" novalidate>
+          <div class="lbl">Your services
+            <div class="chips" id="chips"></div>
+          </div>
+          <div class="total"><span>Estimated total</span><span id="total">$0</span></div>
+          <label>Full name<input type="text" id="name" autocomplete="name" placeholder="e.g. Anita Rao"></label>
+          <label>Phone number<input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 555 123 4567"></label>
+          <label>Date<input type="date" id="date"></label>
+          <div class="lbl">Time
+            <div class="slots" id="slots" role="group" aria-label="Appointment time"></div>
+          </div>
+          <div class="err" id="err" role="alert"></div>
+          <button type="submit" class="btn btn-main">Request appointment</button>
+        </form>
+        <div class="ok hidden" id="ok" role="status">
+          <h3>Request received</h3>
+          <p id="okText"></p>
+          <button class="btn btn-line" id="again" style="margin-top:14px">Book another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2>Loved by our clients</h2>
+      <div class="cards">
+        <div class="card"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--plum);margin-top:8px">Best haircut I've had in years. They really listened to what I wanted.</p><div class="who">Riya M.</div></div>
+        <div class="card"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--plum);margin-top:8px">My bridal makeup lasted all day and looked natural in every photo.</p><div class="who">Fatima Z.</div></div>
+        <div class="card"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--plum);margin-top:8px">Spotless salon and friendly staff. The gel nails lasted three weeks.</p><div class="who">Lena P.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="background:var(--blush)">
+    <div class="wrap info-grid">
+      <div>
+        <h2>Opening hours</h2>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Monday</td><td>10:00 – 19:00</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>10:00 – 19:00</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>10:00 – 19:00</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>10:00 – 20:00</td></tr>
+          <tr data-d="5"><td>Friday</td><td>10:00 – 20:00</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>9:00 – 20:00</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>11:00 – 17:00</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p>45 Garden Road, 1st Floor<br>Springfield</p>
+        <p style="margin-top:12px"><a href="tel:+10000000000"><b>(000) 000-0000</b></a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p style="margin-top:12px">Walk-ins welcome when there's a free chair. Bookings get priority.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Velvet Rose Beauty Parlour. Demo website, not a real business.</div></footer>
+
+<div class="bar">
+  <a href="tel:+10000000000" class="btn btn-line">Call</a>
+  <a href="#book" class="btn btn-main">Book now</a>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+// Menu
+const menuBtn=$('menuBtn'),links=$('links');
+menuBtn.addEventListener('click',()=>{
+  const o=links.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',o);
+  menuBtn.setAttribute('aria-label',o?'Close menu':'Open menu');
+});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+
+// Data
+const SERVICES={
+  Hair:[['Haircut & styling',30,'45 min'],['Hair colour',70,'2 hrs'],['Keratin smoothing',120,'3 hrs'],['Hair spa',40,'1 hr']],
+  Skin:[['Express facial',25,'30 min'],['Deep cleanse facial',45,'1 hr'],['De-tan treatment',30,'40 min'],['Eyebrow threading',6,'10 min']],
+  Nails:[['Classic manicure',22,'40 min'],['Gel manicure',32,'1 hr'],['Classic pedicure',28,'50 min'],['Nail art (per hand)',15,'30 min']],
+  Bridal:[['Bridal makeup',180,'2 hrs'],['Party makeup',60,'1 hr'],['Saree draping',25,'30 min'],['Mehendi (both hands)',50,'1.5 hrs']]
+};
+const selected=new Map(); // name -> price
+
+// Tabs & service list
+let cat='Hair';
+function renderTabs(){
+  $('tabs').innerHTML='';
+  Object.keys(SERVICES).forEach(c=>{
+    const b=document.createElement('button');
+    b.className='tab';b.role='tab';b.textContent=c;b.setAttribute('aria-selected',c===cat);
+    b.onclick=()=>{cat=c;renderTabs();renderList()};
+    $('tabs').appendChild(b);
+  });
+}
+function renderList(){
+  const box=$('svcList');box.innerHTML='';
+  SERVICES[cat].forEach(([n,p,t])=>{
+    const row=document.createElement('div');row.className='svc';
+    const on=selected.has(n);
+    row.innerHTML=`<div class="info"><b>${n}</b><span>${t}</span></div><div class="price">$${p}</div>`;
+    const btn=document.createElement('button');
+    btn.className='add';btn.textContent=on?'✓':'+';btn.setAttribute('aria-pressed',on);
+    btn.setAttribute('aria-label',(on?'Remove ':'Add ')+n);
+    btn.onclick=()=>{toggle(n,p)};
+    row.appendChild(btn);box.appendChild(row);
+  });
+}
+function toggle(n,p){
+  selected.has(n)?selected.delete(n):selected.set(n,p);
+  renderList();renderChips();
+}
+function renderChips(){
+  const c=$('chips');c.innerHTML='';
+  if(!selected.size){c.innerHTML='<span class="empty">Nothing yet. Add services above or pick a package.</span>'}
+  let sum=0;
+  selected.forEach((p,n)=>{
+    sum+=p;
+    const el=document.createElement('span');el.className='chip';
+    el.innerHTML=`${n}`;
+    const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+n);
+    x.onclick=()=>{selected.delete(n);renderList();renderChips()};
+    el.appendChild(x);c.appendChild(el);
+  });
+  $('total').textContent='$'+sum;
+}
+document.querySelectorAll('.pkgBtn').forEach(b=>b.addEventListener('click',()=>{
+  const[n,p]=b.dataset.pk.split('|');
+  selected.set('Package: '+n,Number(p));
+  renderList();renderChips();
+  $('book').scrollIntoView({behavior:'smooth'});
+}));
+
+// Slots
+const today=new Date();
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('date').min=iso(today);
+const times=[10,11,12,13,14,15,16,17,18,19];
+const fmt=h=>`${((h+11)%12)+1}:00 ${h<12?'AM':'PM'}`;
+let chosen='';
+function renderSlots(){
+  const box=$('slots');box.innerHTML='';chosen='';
+  const v=$('date').value;const d=v?new Date(v+'T00:00'):null;
+  times.forEach((h,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='slot';b.textContent=fmt(h);b.setAttribute('aria-pressed','false');
+    let off=false;
+    if(d){
+      const day=d.getDay();
+      if(day===0&&(h<11||h>=17))off=true;
+      if(day>=1&&day<=3&&h>=19)off=true;
+      if(iso(d)===iso(today)&&h<=today.getHours())off=true;
+      if((d.getDate()*3+i)%5===0)off=true; // pretend some are booked
+    }
+    b.disabled=off;
+    b.onclick=()=>{box.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');chosen=fmt(h)};
+    box.appendChild(b);
+  });
+}
+$('date').addEventListener('change',renderSlots);
+
+// Submit
+const form=$('bookForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),phone=$('phone').value.trim(),date=$('date').value;
+  const err=$('err');
+  if(!selected.size){err.textContent='Add at least one service.';return}
+  if(!name){err.textContent='Enter your full name.';return}
+  if(phone.replace(/\D/g,'').length<7){err.textContent='Enter a phone number we can call.';return}
+  if(!date){err.textContent='Pick a date.';return}
+  if(!chosen){err.textContent='Pick an available time.';return}
+  err.textContent='';
+  const nice=new Date(date+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const list=[...selected.keys()].join(', ');
+  $('okText').textContent=`Thanks, ${name.split(' ')[0]}. We've noted ${list} for ${nice} at ${chosen}. Estimated total: ${$('total').textContent}. We'll contact you on ${phone} to confirm.`;
+  form.classList.add('hidden');$('ok').classList.remove('hidden');
+  $('ok').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('again').addEventListener('click',()=>{
+  form.reset();selected.clear();renderList();renderChips();renderSlots();
+  $('ok').classList.add('hidden');form.classList.remove('hidden');
+});
+
+// Init
+renderTabs();renderList();renderChips();renderSlots();
+const row=document.querySelector(`#hours tr[data-d="${today.getDay()}"]`);
+if(row)row.classList.add('today');
+$('yr').textContent=today.getFullYear();
+</script>
+</body>
+</html>

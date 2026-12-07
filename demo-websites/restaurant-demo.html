@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron &amp; Ember Restaurant (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#5a1426; --wine-2:#74203a; --saf:#f2a900; --saf-dark:#c98a00; --ink:#241519; --soft:#6f5d61; --bg:#f8f4f3; --line:#e6dcdc; --white:#fff;
+  --head:'Gloock',Georgia,serif; --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px;padding-bottom:68px}
+body.lock{overflow:hidden}
+a{color:inherit}
+button{font-family:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.3rem,9.5vw,4.2rem)}
+h2{font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:.4rem}
+h3{font-size:1.15rem}
+p{color:var(--soft)}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:10px;border:2px solid transparent;font:700 .96rem var(--body);cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-saf{background:var(--saf);color:var(--ink)}
+.btn-saf:hover{background:var(--saf-dark)}
+.btn-wine{background:var(--wine);color:#fff}
+.btn-line{border-color:#fff;color:#fff}
+.btn-block{width:100%}
+
+header{position:sticky;top:0;z-index:20;background:rgba(248,244,243,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-size:1.3rem;text-decoration:none;color:var(--wine)}
+.right{display:flex;align-items:center}
+.menu-btn{background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 20px;flex-direction:column}
+.links.open{display:flex}
+.links a{padding:14px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+.bag-btn{background:var(--wine);color:#fff;border:0;border-radius:999px;min-height:42px;padding:0 16px;font:700 .88rem var(--body);cursor:pointer}
+.bag-btn b{background:var(--saf);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:.8rem}
+
+/* Hero */
+.hero{background:var(--wine);color:#fff;padding:36px 0 48px;overflow:hidden}
+.hero p{color:#e6cdd3}
+.hero-grid{display:grid;gap:26px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.88rem;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#7be08a}
+.dot.closed{background:#ff8f78}
+.hero .lead{font-size:1.08rem;margin:14px 0 22px;max-width:40ch}
+.quick{background:#fff;color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:10px}
+.quick h3{color:var(--wine)}
+.quick .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick label{display:grid;gap:4px;font-weight:600;font-size:.82rem}
+.plate{display:flex;justify-content:center}
+.plate svg{width:min(230px,60%)}
+.spark{animation:tw 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.05)}}
+
+/* Menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 .92rem var(--body);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.filters{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 12px}
+.filters label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.filters input{width:20px;height:20px;accent-color:var(--wine)}
+.items{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
+.item .t span.d{display:block;font-size:.9rem;color:var(--soft)}
+.vm{width:14px;height:14px;border:2px solid;display:inline-grid;place-items:center;flex:none}
+.vm::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.vm.veg{color:#1e8a3b}.vm.non{color:#c0272d}
+.chili{font-size:.8rem;letter-spacing:1px}
+.pick{background:var(--saf);color:var(--ink);font-size:.7rem;font-weight:700;border-radius:6px;padding:1px 8px}
+.pr{font-weight:700;white-space:nowrap}
+.add{min-width:46px;min-height:46px;border-radius:12px;border:0;background:var(--wine);color:#fff;font:500 1.5rem/1 var(--body);cursor:pointer}
+.add:active{transform:scale(.92)}
+.none{background:#fff;padding:26px;text-align:center;border-radius:16px;border:1.5px dashed var(--line)}
+.legend{font-size:.85rem;color:var(--soft);margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* Tasting */
+.tasting{background:var(--ink);color:#fff}
+.tasting h2{color:#fff}.tasting p{color:#cdbdc1}
+.tgrid{display:grid;gap:22px}
+.courses{list-style:none;margin:14px 0 18px;counter-reset:c}
+.courses li{counter-increment:c;padding:10px 0 10px 42px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}
+.courses li::before{content:counter(c);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--saf);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.courses b{display:block}
+.tprice{font:400 2rem var(--head);color:var(--saf)}
+
+/* Reserve */
+form.f{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;margin-top:16px}
+form.f label,.lbl{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+input,select,textarea{font:inherit;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+textarea{padding:12px 14px;min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px rgba(242,169,0,.35)}
+.two{display:grid;gap:14px}
+.step{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;width:max-content}
+.step button{width:46px;height:46px;border:0;background:none;font-size:1.3rem;cursor:pointer}
+.step span{min-width:44px;text-align:center;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font:600 .88rem var(--body);color:var(--ink);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.sgroup{font-size:.8rem;font-weight:700;color:var(--soft);margin:4px 0}
+.err{color:#b3261e;font-size:.88rem;min-height:1.3em}
+.note{background:#fff4d6;border-radius:10px;padding:10px 14px;font-size:.9rem;color:#6a4d00}
+.ok{background:#fff;border:2px solid var(--wine);border-radius:20px;padding:22px;margin-top:16px}
+.ok p{color:var(--ink)}
+.hidden{display:none!important}
+
+/* Reviews */
+.cards{display:grid;gap:14px;margin-top:20px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.stars{color:var(--saf-dark);letter-spacing:2px}
+.who{margin-top:10px;font-weight:700;font-size:.92rem}
+
+.visit{background:var(--wine);color:#fff}
+.visit h2{color:#fff}.visit p{color:#e6cdd3}
+.vgrid{display:grid;gap:26px}
+.hours{width:100%;border-collapse:collapse;margin-top:10px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.hours td:last-child{text-align:right;font-weight:700}
+.today td{color:var(--saf)}
+footer{background:var(--ink);color:#b9a8ac;text-align:center;padding:24px 18px;font-size:.88rem}
+
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--line)}
+.bar a,.bar button{min-height:46px;display:grid;place-items:center;border-radius:10px;text-decoration:none;font:700 .9rem var(--body);background:#fff;border:1.5px solid var(--line);color:var(--ink);cursor:pointer}
+.bar .pri{background:var(--saf);border-color:var(--saf)}
+
+.overlay{position:fixed;inset:0;background:rgba(36,21,25,.6);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:500px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:22px 18px 26px;position:relative;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+.sheet h2{font-size:1.45rem;margin-right:40px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:#fff}
+.qty button{width:42px;height:42px;border:0;background:none;font-size:1.2rem;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.ci{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci small{display:block;color:var(--soft)}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .tot{font-weight:700;font-size:1.15rem;border-top:2px solid var(--ink);margin-top:6px;padding-top:10px}
+.rm{background:none;border:0;text-decoration:underline;color:var(--soft);cursor:pointer;font-size:.82rem;padding:4px 0}
+.toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .bar,.menu-btn{display:none}
+  .links{display:flex;position:static;flex-direction:row;gap:24px;border:0;padding:0;background:none}
+  .links a{border:0;padding:0}
+  .hero-grid{grid-template-columns:1.2fr 1fr}
+  .items{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}
+  .tgrid,.vgrid{grid-template-columns:1fr 1fr;align-items:start}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .overlay{align-items:center}.sheet{border-radius:20px}
+  .toast{bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Saffron and Ember home">Saffron &amp; Ember</a>
+    <div class="right">
+      <nav class="links" id="links">
+        <a href="#menu">Menu</a><a href="#tasting">Tasting menu</a><a href="#reserve">Reserve</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+      </nav>
+      <button class="bag-btn" id="bagTop" aria-label="Open takeaway order">Takeaway<b id="cBadge">0</b></button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">Checking hours…</span></div>
+        <h1>Fire, spice and slow dinners.</h1>
+        <p class="lead">Wood-fired breads, slow curries and grills with a modern twist. Book a table or order takeaway.</p>
+        <form class="quick" id="quick">
+          <h3>Find a table</h3>
+          <div class="row">
+            <label>Guests<select id="qg"></select></label>
+            <label>Date<input type="date" id="qd"></label>
+          </div>
+          <button class="btn btn-saf btn-block" type="submit">Check availability</button>
+        </form>
+      </div>
+      <div class="plate" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="86" fill="#74203a"/>
+          <circle cx="100" cy="100" r="68" fill="#fff" stroke="#f2a900" stroke-width="3"/>
+          <circle cx="100" cy="100" r="46" fill="#f8f4f3" stroke="#e6dcdc" stroke-width="2"/>
+          <path d="M78 104c8-22 36-26 46-4 4 10-4 22-22 24s-30-8-24-20z" fill="#c0272d"/>
+          <path d="M88 96c6-10 22-12 30-2" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="116" cy="86" r="5" fill="#1e8a3b"/><circle cx="84" cy="118" r="4" fill="#1e8a3b"/>
+          <path d="M16 70v42M10 70v18a6 6 0 0 0 12 0V70M16 112v50" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/>
+          <path d="M184 70c-10 8-10 40 0 44v48" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/>
+          <path class="spark" d="M150 28l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f2a900"/>
+          <path class="spark" style="animation-delay:1.3s" d="M40 150l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>Menu</h2>
+      <p>Tap + to add a dish to a takeaway order. Prices are sample figures.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Menu sections"></div>
+      <div class="filters">
+        <label><input type="checkbox" id="fVeg"> Vegetarian only</label>
+        <label><input type="checkbox" id="fPick"> Chef's picks only</label>
+      </div>
+      <div class="items" id="items"></div>
+      <div class="legend"><span><span class="vm veg"></span> Vegetarian</span><span><span class="vm non"></span> Non-vegetarian</span><span>🌶 Spice level</span></div>
+    </div>
+  </section>
+
+  <section id="tasting" class="tasting">
+    <div class="wrap tgrid">
+      <div>
+        <h2>Chef's tasting menu</h2>
+        <p>Five courses built around the season. Available for the whole table, Tuesday to Saturday dinner.</p>
+        <div style="margin-top:16px"><span class="tprice">$65</span> <span style="color:#cdbdc1">per person · wine pairing +$30</span></div>
+        <button class="btn btn-saf" id="tastBtn" style="margin-top:18px">Reserve the tasting menu</button>
+      </div>
+      <ol class="courses">
+        <li><b>Charred corn shorba</b><span style="color:#cdbdc1">Smoked butter, curry leaf</span></li>
+        <li><b>Burrata with pickled beetroot</b><span style="color:#cdbdc1">Chilli honey, sourdough</span></li>
+        <li><b>Wood-fired prawns</b><span style="color:#cdbdc1">Coconut, lime, roasted garlic</span></li>
+        <li><b>Slow lamb shank</b><span style="color:#cdbdc1">Saffron rice, burnt onion raita</span></li>
+        <li><b>Cardamom crème brûlée</b><span style="color:#cdbdc1">Pistachio crumb</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="wrap">
+      <h2>Reserve a table</h2>
+      <p>Groups of 9 or more, please call us. This is a demo form. Nothing is sent or saved.</p>
+      <form class="f" id="rf" novalidate>
+        <div class="two">
+          <label>Your name<input id="rn" autocomplete="name" placeholder="e.g. Priya Menon"></label>
+          <label>Phone number<input id="rp" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 555 123 4567"></label>
+        </div>
+        <div class="two">
+          <div class="lbl">Guests
+            <div class="step"><button type="button" id="gm" aria-label="Fewer guests">−</button><span id="gv">2</span><button type="button" id="gp" aria-label="More guests">+</button></div>
+          </div>
+          <label>Date<input id="rd" type="date"></label>
+        </div>
+        <div class="lbl">Time<div id="slotBox"></div></div>
+        <div class="two">
+          <label>Seating<select id="seat"><option>Indoor</option><option>Patio</option><option>Bar counter</option></select></label>
+          <label>Occasion<select id="occ"><option>None</option><option>Birthday</option><option>Anniversary</option><option>Business dinner</option><option>Chef's tasting menu</option></select></label>
+        </div>
+        <label>Notes (optional)<textarea id="rnote" placeholder="Allergies, high chair, quiet corner…"></textarea></label>
+        <div class="note hidden" id="gnote">For 9 or more guests please call (000) 000-0000. We'll still note your request.</div>
+        <div class="err" id="rerr" role="alert"></div>
+        <button class="btn btn-wine btn-block" type="submit">Request table</button>
+      </form>
+      <div class="ok hidden" id="rok" role="status">
+        <h3>Table requested</h3>
+        <p id="rokTxt" style="margin-top:6px"></p>
+        <button class="btn btn-wine" id="rAgain" style="margin-top:14px">Book another</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="background:#fff">
+    <div class="wrap">
+      <h2>What guests say</h2>
+      <div class="cards">
+        <div class="card" style="background:var(--bg)"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--ink);margin-top:8px">The lamb shank fell off the bone and the staff remembered our anniversary without being told.</p><div class="who">Arjun &amp; Leela</div></div>
+        <div class="card" style="background:var(--bg)"><div class="stars" aria-label="5 stars">★★★★★</div><p style="color:var(--ink);margin-top:8px">Great vegetarian options. The paneer tikka and the burrata were both outstanding.</p><div class="who">Hannah W.</div></div>
+        <div class="card" style="background:var(--bg)"><div class="stars" aria-label="4 stars">★★★★☆</div><p style="color:var(--ink);margin-top:8px">Lively but not loud. Easy to book online and our takeaway was ready on time.</p><div class="who">Marco D.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap vgrid">
+      <div>
+        <h2>Opening hours</h2>
+        <table class="hours" id="hours" aria-label="Opening hours">
+          <tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>17:00 – 22:00</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>17:00 – 22:00</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>17:00 – 22:00</td></tr>
+          <tr data-d="5"><td>Friday</td><td>17:00 – 23:00</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>12:00 – 15:00, 17:00 – 23:00</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>12:00 – 15:00, 17:00 – 21:00</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p>31 Harbour Street, Springfield<br>Valet parking from 6 PM</p>
+        <p style="margin-top:12px"><a href="tel:+10000000000"><b style="color:#fff">(000) 000-0000</b></a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p style="margin-top:12px">Step-free entrance. Please tell us about allergies when you book.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Saffron &amp; Ember. Demo website, not a real restaurant. No bookings or orders are processed.</footer>
+
+<div class="bar">
+  <a href="#menu">Menu</a><a href="#reserve" class="pri">Book a table</a><button id="bBag">Takeaway</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="overlay" id="overlay" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Takeaway order"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date();
+const money=n=>'$'+n.toFixed(2);
+const isoOf=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+/* Menu toggle */
+$('menuBtn').addEventListener('click',()=>{
+  const o=$('links').classList.toggle('open');
+  $('menuBtn').setAttribute('aria-expanded',o);
+  $('menuBtn').setAttribute('aria-label',o?'Close menu':'Open menu');
+});
+$('links').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('links').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}));
+
+/* Hours: day -> [[open,close],...] */
+const HRS={0:[[12,15],[17,21]],1:[],2:[[17,22]],3:[[17,22]],4:[[17,22]],5:[[17,23]],6:[[12,15],[17,23]]};
+const f12=h=>`${((h+11)%12)+1}${h<12?'am':'pm'}`;
+(function(){
+  const h=now.getHours()+now.getMinutes()/60,d=now.getDay();
+  const cur=HRS[d].find(([o,c])=>h>=o&&h<c);
+  $('dot').classList.toggle('closed',!cur);
+  if(cur)$('statusTxt').textContent=`Open now until ${f12(cur[1])}`;
+  else{
+    const nx=HRS[d].find(([o])=>h<o);
+    if(nx)$('statusTxt').textContent=`Closed now. Opens today at ${f12(nx[0])}`;
+    else{let k=1;while(!HRS[(d+k)%7].length)k++;$('statusTxt').textContent=`Closed now. Opens ${k===1?'tomorrow':'on '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(d+k)%7]} at ${f12(HRS[(d+k)%7][0][0])}`}
+  }
+  const r=document.querySelector(`#hours tr[data-d="${d}"]`);if(r)r.classList.add('today');
+})();
+
+/* Menu data: id,name,section,price,desc,veg,spice,pick */
+const MENU=[
+ [1,'Charred Corn Shorba','Starters',8,'Smoked butter, curry leaf',1,1,1],
+ [2,'Paneer Tikka','Starters',11,'Tandoor-grilled, mint chutney',1,2,0],
+ [3,'Burrata & Beetroot','Starters',13,'Chilli honey, warm sourdough',1,0,1],
+ [4,'Chicken 65 Bites','Starters',12,'Crisp, curry leaf, lime',0,3,0],
+ [5,'Garlic Prawns','Starters',15,'Wood-fired, coconut, lime',0,1,0],
+ [6,'Slow Lamb Shank','Mains',28,'Saffron rice, burnt onion raita',0,1,1],
+ [7,'Butter Chicken','Mains',19,'Smoky tomato, cream, kasuri methi',0,1,0],
+ [8,'Wood-fired Salmon','Mains',26,'Mustard glaze, charred greens',0,0,0],
+ [9,'Kadai Mushroom','Mains',17,'Peppers, roasted spices, naan',1,2,0],
+ [10,'Eggplant Parmigiana','Mains',18,'Smoked tomato, mozzarella',1,0,0],
+ [11,'Fiery Lamb Vindaloo','Mains',24,'Goan style, steamed rice',0,3,0],
+ [12,'Cardamom Crème Brûlée','Desserts',9,'Pistachio crumb',1,0,1],
+ [13,'Chocolate Fondant','Desserts',10,'Salted caramel, vanilla ice cream',1,0,0],
+ [14,'Gulab Jamun Cheesecake','Desserts',9,'Rose syrup, crushed nuts',1,0,0],
+ [15,'Mango Lassi','Drinks',5,'Chilled, lightly sweet',1,0,0],
+ [16,'Smoked Old Fashioned','Drinks',13,'Bourbon, jaggery, orange',1,0,0],
+ [17,'Spiced Pomegranate Spritz','Drinks',8,'Alcohol-free, soda, mint',1,0,0],
+ [18,'House Red or White','Drinks',9,'Glass, 150 ml',1,0,0]
+].map(a=>({id:a[0],n:a[1],s:a[2],p:a[3],d:a[4],veg:a[5],sp:a[6],pick:a[7]}));
+const SECS=['Starters','Mains','Desserts','Drinks'];
+let sec='Starters';
+function renderTabs(){
+  $('tabs').innerHTML='';
+  SECS.forEach(s=>{const b=document.createElement('button');b.className='tab';b.role='tab';b.textContent=s;b.setAttribute('aria-selected',s===sec);b.onclick=()=>{sec=s;renderTabs();renderItems()};$('tabs').appendChild(b)});
+}
+function renderItems(){
+  const v=$('fVeg').checked,p=$('fPick').checked;
+  const list=MENU.filter(m=>m.s===sec&&(!v||m.veg)&&(!p||m.pick));
+  const box=$('items');box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="none">No dishes match those filters in this section. Try another tab.</div>';return}
+  list.forEach(m=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<div class="t"><b><span class="vm ${m.veg?'veg':'non'}" role="img" aria-label="${m.veg?'Vegetarian':'Non-vegetarian'}"></span>${m.n}${m.pick?'<span class="pick">Chef\'s pick</span>':''}${m.sp?`<span class="chili" aria-label="Spice level ${m.sp} of 3">${'🌶'.repeat(m.sp)}</span>`:''}</b><span class="d">${m.d}</span></div><div class="pr">${money(m.p)}</div>`;
+    const b=document.createElement('button');b.className='add';b.textContent='+';b.setAttribute('aria-label','Add '+m.n);
+    b.onclick=()=>addItem(m);
+    d.appendChild(b);box.appendChild(d);
+  });
+}
+['fVeg','fPick'].forEach(id=>$(id).addEventListener('change',renderItems));
+renderTabs();renderItems();
+
+/* Cart */
+let cart=[];
+const upd=()=>$('cBadge').textContent=cart.reduce((s,i)=>s+i.qty,0);
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1500)}
+function addItem(m){const ex=cart.find(i=>i.id===m.id);ex?ex.qty=Math.min(9,ex.qty+1):cart.push({id:m.id,qty:1});upd();toast(m.n+' added')}
+
+/* Sheet */
+let lastF=null;
+function openSheet(html){
+  lastF=document.activeElement;
+  $('sheet').innerHTML='<button class="close" id="xBtn" aria-label="Close">×</button>'+html;
+  $('overlay').classList.add('open');$('overlay').setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  $('xBtn').onclick=closeSheet;$('sheet').scrollTop=0;$('xBtn').focus();
+}
+function closeSheet(){$('overlay').classList.remove('open');$('overlay').setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastF)lastF.focus()}
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('overlay').classList.contains('open'))closeSheet()});
+
+function openOrder(){
+  if(!cart.length){
+    openSheet(`<h2>Takeaway order</h2><div class="none" style="margin-top:16px">Your order is empty. Add dishes from the menu.</div><button class="btn btn-wine btn-block" id="go" style="margin-top:16px">Browse the menu</button>`);
+    $('go').onclick=()=>{closeSheet();$('menu').scrollIntoView({behavior:'smooth'})};return;
+  }
+  const rows=cart.map((i,k)=>{
+    const m=MENU.find(x=>x.id===i.id);
+    return `<div class="ci"><div><b>${m.n}</b><small>${money(m.p)} each</small><div class="qty" style="margin-top:6px"><button data-k="${k}" data-a="m" aria-label="Decrease ${m.n}">−</button><span>${i.qty}</span><button data-k="${k}" data-a="p" aria-label="Increase ${m.n}">+</button></div></div><div style="text-align:right"><b>${money(m.p*i.qty)}</b><br><button class="rm" data-k="${k}" data-a="r">Remove</button></div></div>`;
+  }).join('');
+  const sub=cart.reduce((s,i)=>s+MENU.find(x=>x.id===i.id).p*i.qty,0),tax=sub*.08;
+  openSheet(`<h2>Takeaway order</h2>${rows}
+  <div class="sum" style="margin:14px 0"><div><span>Subtotal</span><span>${money(sub)}</span></div><div><span>Tax (8%)</span><span>${money(tax)}</span></div><div class="tot"><span>Total</span><span>${money(sub+tax)}</span></div></div>
+  <form class="f" id="of" novalidate style="border:0;padding:0;margin:0;background:none">
+    <label>Name for the order<input id="on" autocomplete="name"></label>
+    <label>Phone number<input id="op" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label>Pickup time<select id="ot"></select></label>
+    <div class="err" id="oerr" role="alert"></div>
+    <button class="btn btn-saf btn-block" type="submit">Place takeaway order</button>
+  </form>`);
+  const sel=$('ot');sel.innerHTML='<option value="ASAP">As soon as possible (about 30 min)</option>';
+  const base=new Date(now.getTime()+45*6e4);base.setMinutes(Math.ceil(base.getMinutes()/15)*15,0,0);
+  for(let i=0;i<8;i++){const t=new Date(base.getTime()+i*15*6e4);const s=t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});const o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o)}
+  $('sheet').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,a=b.dataset.a;
+    if(a==='p')cart[k].qty=Math.min(9,cart[k].qty+1);if(a==='m')cart[k].qty=Math.max(1,cart[k].qty-1);if(a==='r')cart.splice(k,1);
+    upd();openOrder();
+  });
+  $('of').onsubmit=e=>{
+    e.preventDefault();
+    const n=$('on').value.trim(),p=$('op').value.trim();
+    if(!n)return $('oerr').textContent='Enter a name for the order.';
+    if(p.replace(/\D/g,'').length<7)return $('oerr').textContent='Enter a phone number we can call.';
+    const no='SE-'+Math.floor(100+Math.random()*900),when=$('ot').value==='ASAP'?'in about 30 minutes':'at '+$('ot').value;
+    openSheet(`<div style="text-align:center;padding:12px 4px"><div style="font-size:3rem">🍽️</div><h2 style="margin:6px 0">Order placed</h2><p>Thanks, ${n.split(' ')[0]}. Order <b>${no}</b> (${money(sub+tax)}) will be ready ${when}. Pay when you collect. This is a demo, so nothing was sent.</p><button class="btn btn-wine btn-block" id="fin" style="margin-top:18px">Done</button></div>`);
+    cart=[];upd();$('fin').onclick=closeSheet;
+  };
+}
+$('bagTop').onclick=openOrder;$('bBag').onclick=openOrder;
+
+/* Reservation */
+let guests=2,chosen='';
+const rd=$('rd'),today=isoOf(now);rd.min=today;rd.value=today;
+const slotsFor=d=>{
+  const day=d.getDay(),out=[];
+  HRS[day].forEach(([o,c])=>{const last=c-1;for(let t=o===12?12:o+.5;t<=last;t+=.5)out.push(t)});
+  return out;
+};
+const fmtT=t=>{const H=Math.floor(t),M=t%1?'30':'00';return `${((H+11)%12)+1}:${M} ${H<12?'AM':'PM'}`};
+function renderSlots(){
+  const box=$('slotBox');box.innerHTML='';chosen='';
+  const d=new Date(rd.value+'T00:00');
+  const list=slotsFor(d);
+  if(!rd.value)return;
+  if(!list.length){box.innerHTML='<div class="note">We are closed on this day. Please pick another date.</div>';return}
+  const mk=(title,arr)=>{
+    if(!arr.length)return;
+    const g=document.createElement('div');g.innerHTML=`<div class="sgroup">${title}</div>`;
+    const s=document.createElement('div');s.className='slots';s.setAttribute('role','group');
+    arr.forEach((t,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=fmtT(t);b.setAttribute('aria-pressed','false');
+      let off=false;
+      const nowH=now.getHours()+now.getMinutes()/60;
+      if(rd.value===today&&t<=nowH+.5)off=true;
+      if((d.getDate()+Math.floor(t*2)+guests)%5===0)off=true;
+      b.disabled=off;
+      b.onclick=()=>{box.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');chosen=fmtT(t)};
+      s.appendChild(b);
+    });
+    g.appendChild(s);box.appendChild(g);
+  };
+  mk('Lunch',list.filter(t=>t<16));mk('Dinner',list.filter(t=>t>=16));
+}
+rd.addEventListener('change',renderSlots);
+const setG=n=>{guests=Math.max(1,Math.min(12,n));$('gv').textContent=guests;$('gnote').classList.toggle('hidden',guests<9);renderSlots();$('qg').value=Math.min(guests,8)};
+$('gm').onclick=()=>setG(guests-1);$('gp').onclick=()=>setG(guests+1);
+for(let i=1;i<=8;i++){const o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' guest':' guests');$('qg').appendChild(o)}
+$('qg').value=2;$('qd').min=today;$('qd').value=today;
+$('quick').addEventListener('submit',e=>{e.preventDefault();rd.value=$('qd').value||today;setG(+$('qg').value);$('reserve').scrollIntoView({behavior:'smooth'})});
+$('tastBtn').onclick=()=>{$('occ').value="Chef's tasting menu";$('reserve').scrollIntoView({behavior:'smooth'})};
+renderSlots();
+$('rf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('rn').value.trim(),p=$('rp').value.trim(),er=$('rerr');
+  if(!n)return er.textContent='Enter your name.';
+  if(p.replace(/\D/g,'').length<7)return er.textContent='Enter a phone number we can call.';
+  if(!rd.value)return er.textContent='Pick a date.';
+  if(!chosen)return er.textContent='Pick an available time.';
+  er.textContent='';
+  const nice=new Date(rd.value+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const occ=$('occ').value!=='None'?` Occasion: ${$('occ').value}.`:'';
+  $('rokTxt').textContent=`Thanks, ${n.split(' ')[0]}. We've noted a table for ${guests} (${$('seat').value.toLowerCase()}) on ${nice} at ${chosen}.${occ} We'll text ${p} to confirm.`;
+  $('rf').classList.add('hidden');$('rok').classList.remove('hidden');$('rok').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('rAgain').onclick=()=>{$('rf').reset();rd.value=today;setG(2);$('rok').classList.add('hidden');$('rf').classList.remove('hidden')};
+
+$('yr').textContent=now.getFullYear();
+</script>
+</body>
+</html>
